@@ -11,10 +11,13 @@ An advanced, interactive CLI orchestration tool and interactive REPL shell desig
 ## Features
 
 - **Interactive REPL Shell:** A dedicated, persistent terminal environment (`morphe`) with built-in command auto-completion, colorized output, and interactive menus.
+- **Single-Keypress Navigation:** Instant keyboard response in interactive menus (`interactive`, `settings`, candidate selection, and confirmations) via raw terminal mode (`get_single_key`) without requiring Enter.
+- **Strict REPL Enforcement:** Direct command execution outside the REPL shell is safely restricted, enforcing interactive REPL usage for robust session integrity.
 - **Multilingual Support (i18n):** Fully localized interface supporting English (`en`) and Italian (`it`), switchable on the fly via the `settings` menu and persisted in JSON configuration.
 - **Robust Java-Free Handling:** Graceful detection and warning mechanisms for environments lacking Java, avoiding raw tracebacks or error log spam.
 - **Automated Multi-Shell Integration:** Seamlessly configures shell wrappers across `zsh`, `bash`, and `profile` environments.
 - **Smart Path Resolution:** Bulletproof absolute path and workspace root resolution (`ROOT` and `_MORPHE_PY`).
+- **Comprehensive Test Suite:** Includes `test_simulations.py` with 13 automated simulation tests verifying REPL rules, i18n, single-keypress UI, and path handling.
 - **Secure by Default:** Comprehensive `.gitignore` protecting sensitive keystores (`*.keystore`), build caches, and logs.
 
 ---
