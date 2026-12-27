@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Morphe / Keystores & Secrets (CRITICAL)
+*.keystore
+*.jks
+*.pem
+*.key
+signing.key
+.morphe/github_token
+.morphe/MEMORY.md
+.morphe/morphe-data/morphe.keystore
+morphe/morphe-data/morphe.keystore
+.morphe/morphe-data/
+morphe/morphe-data/
+
+# Caches & Logs
+.etag_cache.json
+.mpp_cache.json
+.mpp_sources
+.reqs_cache
+.patch_result.json
+logs/
+*.log
+tmp/
+.morphe/history/
+patched/
+*.apk
+*.apks
+*.apkm
+
+# OS Specific
+.DS_Store
+.Thumbs.db
