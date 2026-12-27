@@ -54,3 +54,4 @@ patched/
 .DS_Store
 .Thumbs.db
 GEMINI.md
+*.bak
