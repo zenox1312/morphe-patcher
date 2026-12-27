@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.2"
+VERSION = "1.5.3-dev.1"
 HOME = Path.home()
 ROOT = Path(__file__).resolve().parent
 
@@ -158,23 +158,50 @@ def c_bold(t):
 CONFIG_DIR = ROOT / ".morphe" / "configs"
 SETTINGS_FILE = CONFIG_DIR / "settings.json"
 
-
-def get_lang():
+def load_settings():
     try:
         if SETTINGS_FILE.is_file():
-            data = json.loads(SETTINGS_FILE.read_text(encoding="utf-8"))
-            lang = data.get("language", "en")
-            if lang in ("en", "it"):
-                return lang
+            return json.loads(SETTINGS_FILE.read_text(encoding="utf-8"))
     except Exception:
         pass
-    return "en"
+    return {}
 
+def save_settings(data):
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    atomic_write(SETTINGS_FILE, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+def get_lang():
+    return load_settings().get("language", "en")
 
 def set_lang(lang):
-    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-    data = {"language": lang}
-    atomic_write(SETTINGS_FILE, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    data = load_settings()
+    data["language"] = lang
+    save_settings(data)
+
+def get_output_dir():
+    d = load_settings().get("output_dir")
+    if d:
+        p = Path(d).expanduser()
+        if p.is_absolute():
+            return p
+        return (ROOT / p).resolve()
+    return PATCHED
+
+def set_output_dir(path_str):
+    data = load_settings()
+    if not path_str or path_str.lower() in ("reset", "default", ""):
+        if "output_dir" in data:
+            del data["output_dir"]
+    else:
+        p = Path(path_str).expanduser()
+        data["output_dir"] = str(p)
+    save_settings(data)
+
+def get_patched_dir():
+    return get_output_dir()
+
+def get_backup_dir():
+    return get_patched_dir() / "backup"
 
 
 _I18N = {
@@ -212,6 +239,8 @@ _I18N = {
         "desc_verify": "Verify signature and integrity of a patched APK",
         "desc_interactive": "Launch guided interactive menu for patching and configuration",
         "desc_settings": "View or change UI language (en/it)",
+        "desc_check_updates": "Check for Morphe Patcher updates on GitHub",
+        "desc_output_dir": "View or set custom output directory for patched APKs",
         "desc_help": "Show this help",
         "interactive_title": "=== MORPHE PATCHER SUITE - INTERACTIVE MENU ===",
         "interactive_choose": "Choose an option:",
@@ -263,6 +292,8 @@ _I18N = {
         "desc_verify": "Verifica firma e integrità di un APK patchato",
         "desc_interactive": "Avvia il menu interattivo guidato per patching e configurazione",
         "desc_settings": "Visualizza o cambia la lingua dell'interfaccia (en/it)",
+        "desc_check_updates": "Controlla aggiornamenti di Morphe Patcher su GitHub",
+        "desc_output_dir": "Visualizza o imposta la directory di output personalizzata per gli APK patchati",
         "desc_help": "Mostra questa guida",
         "interactive_title": "=== MORPHE PATCHER SUITE - MENU INTERATTIVO ===",
         "interactive_choose": "Scegli un'opzione:",
@@ -2354,6 +2385,44 @@ def cmd_settings(argv):
             print(c_ok(tr("settings_updated", new_lang)))
         else:
             print(c_err(tr("settings_invalid", choice) if False else ("Invalid choice" if curr == "en" else "Scelta non valida")))
+
+
+@command("check-updates", "Check for Morphe Patcher updates on GitHub")
+def cmd_check_updates(argv):
+    print(c_bold("=== CHECKING FOR UPDATES (zenox1312/morphe-suite) ==="))
+    print(f"Current version: {VERSION}")
+    url = "https://api.github.com/repos/zenox1312/morphe-suite/releases/latest"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "MorphePatcher"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            latest_tag = data.get("tag_name", "").strip()
+            html_url = data.get("html_url", "https://github.com/zenox1312/morphe-suite/releases")
+            print(f"Latest release on GitHub: {latest_tag}")
+            print(f"Release URL: {html_url}")
+            if latest_tag and latest_tag.lstrip("v") != VERSION.lstrip("v"):
+                print(c_warn(f"🚀 New version available: {latest_tag}! (Current: {VERSION})"))
+            else:
+                print(c_ok("✅ You are using the latest version or a development release."))
+    except Exception as e:
+        print(c_err(f"❌ Failed to check updates: {e}"))
+        return 1
+    return 0
+
+
+@command("output-dir", "View or set custom output directory for patched APKs", "[path|reset]")
+def cmd_output_dir(argv):
+    if argv:
+        arg = argv[0]
+        set_output_dir(arg)
+        print(c_ok(f"✅ Output directory updated to: {get_output_dir()}"))
+        return 0
+    else:
+        curr = get_output_dir()
+        print(c_bold("=== OUTPUT DIRECTORY ==="))
+        print(f"Current output directory: {curr}")
+        print("Usage: output-dir <path> or output-dir reset")
+        return 0
 
 
 def cmd_help(argv):
