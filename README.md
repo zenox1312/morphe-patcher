@@ -2,7 +2,7 @@
 
 An advanced, interactive CLI orchestration tool and interactive REPL shell designed to streamline patching Android applications using **Morphe CLI** and **APKEditor**.
 
-![Morphe Patcher](https://img.shields.io/badge/version-1.5.1-blue.svg)
+![Morphe Patcher](https://img.shields.io/badge/version-1.5.2-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8%2B-green.svg)
 ![License](https://img.shields.io/badge/license-MIT-yellow.svg)
 
@@ -16,8 +16,9 @@ An advanced, interactive CLI orchestration tool and interactive REPL shell desig
 - **Multilingual Support (i18n):** Fully localized interface supporting English (`en`) and Italian (`it`), switchable on the fly via the `settings` menu and persisted in JSON configuration.
 - **Robust Java-Free Handling:** Graceful detection and warning mechanisms for environments lacking Java, avoiding raw tracebacks or error log spam.
 - **Automated Multi-Shell Integration:** Seamlessly configures shell wrappers across `zsh`, `bash`, and `profile` environments.
-- **Smart Path Resolution:** Bulletproof absolute path and workspace root resolution (`ROOT` and `_MORPHE_PY`).
-- **Comprehensive Test Suite:** Includes `test_simulations.py` with 13 automated simulation tests verifying REPL rules, i18n, single-keypress UI, and path handling.
+- **Smart Path Resolution:** Bulletproof absolute path and workspace root resolution (`ROOT` and `_MORPHE_PY`), independent of author-specific absolute paths.
+- **Portability & Multi-Locale Support:** Dynamic resolution of downloads directories across English (`Downloads`) and Italian (`Scaricati`) locales, plus cross-platform trash management.
+- **Comprehensive Test Suite:** Includes automated simulation tests verifying REPL rules, i18n, single-keypress UI, and path handling.
 - **Secure by Default:** Comprehensive `.gitignore` protecting sensitive keystores (`*.keystore`), build caches, and logs.
 
 ---
@@ -26,8 +27,8 @@ An advanced, interactive CLI orchestration tool and interactive REPL shell desig
 
 ```text
 patcher/
+├── patcher.py              # Core orchestrator script & REPL shell (v1.5.2)
 ├── .morphe/
-│   ├── patcher.py          # Core orchestrator script (v1.5.0)
 │   ├── configs/
 │   │   └── settings.json   # Persistent configuration & language preferences
 │   └── history/            # Command and patch execution history (JSONL)
@@ -50,9 +51,9 @@ patcher/
    cd morphe-patcher
    ```
 
-2. Run the installer or initialize the wrapper:
+2. Run the wrapper installer:
    ```bash
-   python3 .morphe/patcher.py --install
+   python3 patcher.py install-wrappers
    ```
    *This automatically sets up `~/.morphe_suite.zsh` and hooks it into your shell profiles (`.zshrc`, `.bashrc`, `.profile`).*
 

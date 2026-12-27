@@ -55,16 +55,39 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.1"
+VERSION = "1.5.2"
 HOME = Path.home()
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
+
+def get_downloads_dir():
+    for name in ("Downloads", "Scaricati", "Download"):
+        d = HOME / name
+        if d.is_dir():
+            return d
+    try:
+        res = subprocess.run(["xdg-user-dir", "DOWNLOAD"], capture_output=True, text=True, timeout=2)
+        if res.returncode == 0 and res.stdout.strip():
+            p = Path(res.stdout.strip())
+            if p.is_dir():
+                return p
+    except Exception:
+        pass
+    return HOME / "Downloads"
+
+def get_trash_dir():
+    import platform
+    if platform.system() == "Darwin":
+        return HOME / ".Trash"
+    else:
+        return HOME / ".local" / "share" / "Trash" / "files"
+
 MPPDIR = ROOT / "morphe"
 PATCHED = ROOT / "patched"
 BACKUP = PATCHED / "backup"
 REG = PATCHED / "registro.txt"
 KEYSTORE = MPPDIR / "morphe-data" / "morphe.keystore"
-DOWNLOADS = HOME / "Downloads"
-TRASH = HOME / ".Trash"
+DOWNLOADS = get_downloads_dir()
+TRASH = get_trash_dir()
 CACHE_MPP = MPPDIR / ".mpp_cache.json"
 CACHE_REQS = MPPDIR / ".reqs_cache"
 SOURCES = MPPDIR / ".mpp_sources"

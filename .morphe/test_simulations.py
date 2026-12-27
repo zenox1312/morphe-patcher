@@ -2,8 +2,8 @@ import sys
 import unittest
 from pathlib import Path
 
-# Add current directory to path so we can import patcher
-sys.path.insert(0, str(Path(__file__).parent))
+# Add root directory to path so we can import patcher
+sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import patcher
 
