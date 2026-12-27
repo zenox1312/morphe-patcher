@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.0"
+VERSION = "1.5.1"
 HOME = Path.home()
 ROOT = Path(__file__).resolve().parent.parent
 MPPDIR = ROOT / "morphe"

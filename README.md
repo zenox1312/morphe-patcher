@@ -2,7 +2,7 @@
 
 An advanced, interactive CLI orchestration tool and interactive REPL shell designed to streamline patching Android applications using **Morphe CLI** and **APKEditor**.
 
-![Morphe Patcher](https://img.shields.io/badge/version-1.5.0-blue.svg)
+![Morphe Patcher](https://img.shields.io/badge/version-1.5.1-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8%2B-green.svg)
 ![License](https://img.shields.io/badge/license-MIT-yellow.svg)
 
