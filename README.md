@@ -5,7 +5,7 @@ An advanced, high-performance interactive CLI orchestration tool and REPL shell 
 ![Morphe Patcher](https://img.shields.io/badge/version-1.5.3--dev.3-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8%2B-green.svg)
 ![License](https://img.shields.io/badge/license-MIT-yellow.svg)
-![Language](https://img.shields.io/badge/lang-en%20%7C%20it-orange.svg)
+![Language](https://img.shields.io/badge/lang-en-orange.svg)
 
 ---
 
@@ -13,7 +13,7 @@ An advanced, high-performance interactive CLI orchestration tool and REPL shell 
 
 - **Interactive REPL Shell (`morphe`):** A dedicated, persistent terminal environment with built-in command auto-completion, colorized output, and rich interactive menus.
 - **Single-Keypress Navigation:** Instant keyboard response in interactive menus (`interactive`, `settings`, candidate selection, and confirmations) via raw terminal mode (`get_single_key`) without requiring Enter.
-- **Multilingual Support (i18n):** Fully localized interface supporting English (`en`) and Italian (`it`), switchable on the fly via the `settings` menu and persisted in JSON configuration.
+- **English-Only Interface (`lang-en`):** Clean, streamlined English-only UI and documentation.
 - **New Update & Output Controls (`v1.5.3`):** Built-in GitHub release updates check (`check-updates`) and configurable custom output directories (`output-dir`).
 - **Robust Java-Free Handling:** Graceful detection and warning mechanisms for environments lacking Java, avoiding raw tracebacks or error log spam.
 - **Automated Multi-Shell Integration:** Seamlessly configures shell wrappers across `zsh`, `bash`, and `profile` environments.
@@ -97,16 +97,6 @@ morphe
 | `interactive` | Launch guided interactive single-keypress menu for patching & configuration. |
 | `help` | Display interactive command help and usage descriptions. |
 | `exit` / `quit` | Exit the Morphe REPL shell. |
-
----
-
-## 🌐 Language Configuration (i18n)
-
-You can switch the UI language (`en` / `it`) at any time within the REPL:
-```text
-morphe> settings
-```
-Select your preferred language via single-keypress navigation, which is instantly saved to `~/.morphe/configs/settings.json`.
 
 ---
 
