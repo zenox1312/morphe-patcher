@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.3-dev.2"
+VERSION = "1.5.3-dev.3"
 HOME = Path.home()
 ROOT = Path(__file__).resolve().parent
 
