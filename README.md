@@ -1,8 +1,8 @@
-# 🚀 Morphe Patcher Suite v1.5.3-dev.2
+# 🚀 Morphe Patcher Suite v1.5.3-dev.3
 
 An advanced, high-performance interactive CLI orchestration tool and REPL shell designed to streamline patching Android applications using **Morphe CLI** and **APKEditor** with robust optimizations (dataclasses, thread pools, conditional ETag requests, and single-keypress navigation).
 
-![Morphe Patcher](https://img.shields.io/badge/version-1.5.3--dev.2-blue.svg)
+![Morphe Patcher](https://img.shields.io/badge/version-1.5.3--dev.3-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8%2B-green.svg)
 ![License](https://img.shields.io/badge/license-MIT-yellow.svg)
 ![Language](https://img.shields.io/badge/lang-en%20%7C%20it-orange.svg)
@@ -18,7 +18,7 @@ An advanced, high-performance interactive CLI orchestration tool and REPL shell 
 - **Robust Java-Free Handling:** Graceful detection and warning mechanisms for environments lacking Java, avoiding raw tracebacks or error log spam.
 - **Automated Multi-Shell Integration:** Seamlessly configures shell wrappers across `zsh`, `bash`, and `profile` environments.
 - **Smart Path Resolution:** Bulletproof absolute path and workspace root resolution (`ROOT` and `_MORPHE_PY`), independent of author-specific absolute paths.
-- **Portability & Multi-Locale Support:** Dynamic resolution of downloads directories across English (`Downloads`) and Italian (`Scaricati`) locales, plus cross-platform trash management.
+- **Portability:** Cross-platform trash management and robust download directory resolution.
 - **Comprehensive Verification & Health:** Includes APK signature verification (`verify`), system requirements analysis (`reqs`), and module health checks (`mpp-health`).
 - **Secure by Default:** Comprehensive `.gitignore` protecting sensitive keystores (`*.keystore`), build caches, and logs.
 
