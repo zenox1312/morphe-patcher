@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.3-dev.1"
+VERSION = "1.5.3-dev.2"
 HOME = Path.home()
 ROOT = Path(__file__).resolve().parent
 
@@ -171,12 +171,7 @@ def save_settings(data):
     atomic_write(SETTINGS_FILE, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 def get_lang():
-    return load_settings().get("language", "en")
-
-def set_lang(lang):
-    data = load_settings()
-    data["language"] = lang
-    save_settings(data)
+    return "en"
 
 def get_output_dir():
     d = load_settings().get("output_dir")
@@ -257,6 +252,29 @@ _I18N = {
         "interactive_history_prompt": "App name for history: ",
         "interactive_invalid": "Invalid choice.",
         "interactive_exit_msg": "Goodbye!",
+        "status_title": "=== APP UPDATE CHECK ===",
+        "status_no_registry": "No apps in registry yet.",
+        "status_no_jar": "Morphe JAR not found.",
+        "status_cache_updated": "(cache .mpp updated: %d files analyzed)",
+        "status_cache_empty": "⚠ .mpp cache empty: no packages indexed (check Morphe JAR).",
+        "status_no_constraint": "⚪ %s -> No version constraint (%s)",
+        "status_official_support": "🟢 %s -> OFFICIAL SUPPORT NOW for v.%s! You can repatch WITHOUT -f",
+        "status_can_update": "🟢 %s -> Supported (v.%s), but .mpp already has v.%s: you can update without -f (%s)",
+        "status_already_aligned": "⚪ %s -> Already aligned to stable version v.%s (%s)",
+        "status_exact_version_not_saved": "🟡 %s -> Exact version not saved ('%s') | Latest stable in .mpp: %s (%s)",
+        "status_new_stable": "🟢 %s -> NEW STABLE VERSION AVAILABLE: v.%s (you have v.%s) (%s)",
+        "status_not_supported_yet": "🟡 %s -> Not supported yet (you have v.%s, latest stable: v.%s) (%s)",
+        "check_updates_title": "=== CHECKING FOR UPDATES (zenox1312/morphe-suite) ===",
+        "check_updates_current": "Current version: %s",
+        "check_updates_latest": "Latest release on GitHub: %s",
+        "check_updates_url": "Release URL: %s",
+        "check_updates_new": "🚀 New version available: %s! (Current: %s)",
+        "check_updates_latest_ok": "✅ You are using the latest version or a development release.",
+        "check_updates_err": "❌ Failed to check updates: %s",
+        "output_dir_title": "=== OUTPUT DIRECTORY ===",
+        "output_dir_current": "Current output directory: %s",
+        "output_dir_usage": "Usage: output-dir <path> or output-dir reset",
+        "output_dir_updated": "✅ Output directory updated to: %s",
     },
     "it": {
         "welcome": "=== MORPHE PATCHER SUITE v%s ===",
@@ -310,6 +328,29 @@ _I18N = {
         "interactive_history_prompt": "Nome dell'app per lo storico: ",
         "interactive_invalid": "Scelta non valida.",
         "interactive_exit_msg": "Arrivederci!",
+        "status_title": "=== CONTROLLO AGGIORNABILITA APP ===",
+        "status_no_registry": "Nessuna app ancora nel registro.",
+        "status_no_jar": "Morphe JAR non trovato.",
+        "status_cache_updated": "(cache .mpp aggiornata: %d file analizzati)",
+        "status_cache_empty": "⚠ Cache .mpp vuota: nessun pacchetto indicizzato (controlla il Morphe JAR).",
+        "status_no_constraint": "⚪ %s -> Nessun vincolo di versione (%s)",
+        "status_official_support": "🟢 %s -> ORA SUPPORTO UFFICIALE per la tua v.%s! Puoi ripatchare SENZA -f",
+        "status_can_update": "🟢 %s -> Supportata (v.%s), ma nel .mpp c'è già v.%s: puoi aggiornare senza -f (%s)",
+        "status_already_aligned": "⚪ %s -> Già allineata alla versione stabile v.%s (%s)",
+        "status_exact_version_not_saved": "🟡 %s -> Versione esatta non salvata ('%s') | Ultima stabile nel .mpp: %s (%s)",
+        "status_new_stable": "🟢 %s -> NUOVA VERSIONE STABILE DISPONIBILE: v.%s (hai v.%s) (%s)",
+        "status_not_supported_yet": "🟡 %s -> Ancora non supportata (hai v.%s, ultima stabile: v.%s) (%s)",
+        "check_updates_title": "=== CONTROLLO AGGIORNAMENTI (zenox1312/morphe-suite) ===",
+        "check_updates_current": "Versione corrente: %s",
+        "check_updates_latest": "Ultima release su GitHub: %s",
+        "check_updates_url": "URL della release: %s",
+        "check_updates_new": "🚀 Nuova versione disponibile: %s! (Corrente: %s)",
+        "check_updates_latest_ok": "✅ Stai usando l'ultima versione o una release di sviluppo.",
+        "check_updates_err": "❌ Impossibile controllare gli aggiornamenti: %s",
+        "output_dir_title": "=== DIRECTORY DI OUTPUT ===",
+        "output_dir_current": "Directory di output corrente: %s",
+        "output_dir_usage": "Uso: output-dir <percorso> oppure output-dir reset",
+        "output_dir_updated": "✅ Directory di output aggiornata a: %s",
     }
 }
 
@@ -1587,18 +1628,18 @@ def cmd_status(argv):
     os.chdir(ROOT)
     rows = reg_read()
     if not rows:
-        print("Nessuna app ancora nel registro.")
+        print(tr("status_no_registry"))
         return 0
     if not mpp_jar():
-        die("Morphe JAR non trovato.")
-    print("=== CONTROLLO AGGIORNABILITA APP ===")
+        die(tr("status_no_jar"))
+    print(tr("status_title"))
     changed, _ = cache_update(quiet=True)
     if changed:
-        print("(cache .mpp aggiornata: %d file analizzati)" % changed)
+        print(tr("status_cache_updated", changed))
     d = _cache_load()
     mpps_cache = d.get("mpps", {})
     if not mpps_cache:
-        print("⚠ Cache .mpp vuota: nessun pacchetto indicizzato (controlla il Morphe JAR).")
+        print(tr("status_cache_empty"))
     for r in rows:
         time.sleep(0.15)
         app, pkg, ver, cur, mode, flags = r["app"], r["pkg"], r["ver"], r["mpp"], r["mode"], r["flags"]
@@ -1620,32 +1661,35 @@ def cmd_status(argv):
         clean_list = [METARE.sub("", v) for v in supp]
         forced = ("forzato" in mode) or ("-f" in flags.split()) or ("--force" in flags.split())
         if not supp:
-            print(c("⚪ %s -> Nessun vincolo di versione (%s)" % (app, cur), "36"))
+            tmpl = tr("status_no_constraint")
+            print(c(tmpl % (app, cur), "36"))
         elif ver in supp or clean_ver in clean_list:
             if forced:
                 extra = " ".join(t for t in flags.split() if t not in ("-f", "--force"))
-                msg = "🟢 %s -> ORA SUPPORTO UFFICIALE per la tua v.%s! Puoi ripatchare SENZA -f" % (app, ver)
+                tmpl = tr("status_official_support")
+                msg = tmpl % (app, ver)
                 if extra:
-                    msg += " mantenendo: %s" % extra
-                print(c_ok(msg + " (%s)" % cur))
+                    msg += f" (maint: {extra})" if get_lang() == "en" else f" mantenendo: {extra}"
+                print(c_ok(msg + f" ({cur})"))
             else:
                 latest = latest_version(supp)
                 if ver != latest and clean_ver != METARE.sub("", latest):
-                    print(c_ok("🟢 %s -> Supportata (v.%s), ma nel .mpp c'è già v.%s: puoi aggiornare senza -f (%s)"
-                          % (app, ver, latest, cur)))
+                    tmpl = tr("status_can_update")
+                    print(c_ok(tmpl % (app, ver, latest, cur)))
                 else:
-                    print(c("⚪ %s -> Già allineata alla versione stabile v.%s (%s)" % (app, ver, cur), "36"))
+                    tmpl = tr("status_already_aligned")
+                    print(c(tmpl % (app, ver, cur), "36"))
         else:
             latest = latest_version(supp)
             if ver in ("ultima", "sconosciuta"):
-                print(c_warn("🟡 %s -> Versione esatta non salvata ('%s') | Ultima stabile nel .mpp: %s (%s)"
-                      % (app, ver, latest, cur)))
+                tmpl = tr("status_exact_version_not_saved")
+                print(c_warn(tmpl % (app, ver, latest, cur)))
             elif latest_version([ver, latest]) == latest and ver != latest:
-                print(c_ok("🟢 %s -> NUOVA VERSIONE STABILE DISPONIBILE: v.%s (hai v.%s) (%s)"
-                      % (app, latest, ver, cur)))
+                tmpl = tr("status_new_stable")
+                print(c_ok(tmpl % (app, latest, ver, cur)))
             else:
-                print(c_warn("🟡 %s -> Ancora non supportata (hai v.%s, ultima stabile: v.%s) (%s)"
-                      % (app, ver, latest, cur)))
+                tmpl = tr("status_not_supported_yet")
+                print(c_warn(tmpl % (app, ver, latest, cur)))
     return 0
 
 
@@ -2343,54 +2387,12 @@ def cmd_interactive(argv):
             print(tr("interactive_invalid"))
 
 
-@command("settings", "View or change UI language (en/it)", "[en|it]")
-def cmd_settings(argv):
-    if argv:
-        lang = argv[0].lower()
-        if lang not in ("en", "it"):
-            print(c_err(tr("settings_invalid", lang)))
-            return 1
-        set_lang(lang)
-        print(c_ok(tr("settings_updated", lang)))
-        return 0
-
-    while True:
-        curr = get_lang()
-        print("\n" + c_bold(tr("settings_menu_title")))
-        print(tr("settings_current_lang", curr))
-        print("  " + tr("settings_opt_lang"))
-        print("  " + tr("settings_opt_exit"))
-        try:
-            choice = get_single_key(tr("settings_choice")).strip()
-            if choice == "\n":
-                choice = ""
-        except (EOFError, KeyboardInterrupt):
-            print("\n" + tr("interrupted"))
-            return 0
-
-        if choice == "0":
-            return 0
-        elif choice == "1":
-            try:
-                new_lang = input(tr("settings_lang_prompt", curr)).strip().lower()
-            except (EOFError, KeyboardInterrupt):
-                print("\n" + tr("interrupted"))
-                return 0
-            if not new_lang:
-                continue
-            if new_lang not in ("en", "it"):
-                print(c_err(tr("settings_invalid", new_lang)))
-                continue
-            set_lang(new_lang)
-            print(c_ok(tr("settings_updated", new_lang)))
-        else:
-            print(c_err(tr("settings_invalid", choice) if False else ("Invalid choice" if curr == "en" else "Scelta non valida")))
 
 
 @command("check-updates", "Check for Morphe Patcher updates on GitHub")
 def cmd_check_updates(argv):
-    print(c_bold("=== CHECKING FOR UPDATES (zenox1312/morphe-suite) ==="))
-    print(f"Current version: {VERSION}")
+    print(c_bold(tr("check_updates_title")))
+    print(tr("check_updates_current") % VERSION if "%s" in tr("check_updates_current") else f"Current version: {VERSION}")
     url = "https://api.github.com/repos/zenox1312/morphe-suite/releases/latest"
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "MorphePatcher"})
@@ -2398,14 +2400,14 @@ def cmd_check_updates(argv):
             data = json.loads(resp.read().decode("utf-8"))
             latest_tag = data.get("tag_name", "").strip()
             html_url = data.get("html_url", "https://github.com/zenox1312/morphe-suite/releases")
-            print(f"Latest release on GitHub: {latest_tag}")
-            print(f"Release URL: {html_url}")
+            print(tr("check_updates_latest") % latest_tag if "%s" in tr("check_updates_latest") else f"Latest release on GitHub: {latest_tag}")
+            print(tr("check_updates_url") % html_url if "%s" in tr("check_updates_url") else f"Release URL: {html_url}")
             if latest_tag and latest_tag.lstrip("v") != VERSION.lstrip("v"):
-                print(c_warn(f"🚀 New version available: {latest_tag}! (Current: {VERSION})"))
+                print(c_warn(tr("check_updates_new") % (latest_tag, VERSION) if "%s" in tr("check_updates_new") else f"🚀 New version available: {latest_tag}! (Current: {VERSION})"))
             else:
-                print(c_ok("✅ You are using the latest version or a development release."))
+                print(c_ok(tr("check_updates_latest_ok")))
     except Exception as e:
-        print(c_err(f"❌ Failed to check updates: {e}"))
+        print(c_err(tr("check_updates_err") % e if "%s" in tr("check_updates_err") else f"❌ Failed to check updates: {e}"))
         return 1
     return 0
 
@@ -2415,13 +2417,14 @@ def cmd_output_dir(argv):
     if argv:
         arg = argv[0]
         set_output_dir(arg)
-        print(c_ok(f"✅ Output directory updated to: {get_output_dir()}"))
+        out = get_output_dir()
+        print(c_ok(tr("output_dir_updated") % out if "%s" in tr("output_dir_updated") else f"✅ Output directory updated to: {out}"))
         return 0
     else:
         curr = get_output_dir()
-        print(c_bold("=== OUTPUT DIRECTORY ==="))
-        print(f"Current output directory: {curr}")
-        print("Usage: output-dir <path> or output-dir reset")
+        print(c_bold(tr("output_dir_title")))
+        print(tr("output_dir_current") % curr if "%s" in tr("output_dir_current") else f"Current output directory: {curr}")
+        print(tr("output_dir_usage"))
         return 0
 
 
