@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """MORPHE PATCHER SUITE 1.4.1 - core Python with Advanced Optimizations (Dataclasses, ThreadPool, Decorators, Logging, ETags)"""
-import glob, io, json, mmap, os, re, shlex, shutil, struct, subprocess, sys, time, threading
+import glob, io, json, mmap, os, re, shlex, shutil, struct, subprocess, sys, time, threading, webbrowser
 import urllib.parse, urllib.request, urllib.error, zipfile
 import logging
 from pathlib import Path
@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.4-dev.1"
+VERSION = "1.5.4-dev.2"
 HOME = Path.home()
 _env_root = os.environ.get("MORPHE_ROOT")
 ROOT = Path(_env_root).resolve() if _env_root else Path(__file__).resolve().parent
@@ -537,6 +537,43 @@ def atomic_write(path, text):
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(text)
     os.replace(tmp, str(p))
+
+
+def open_url(url):
+    """Securely and universally open a URL in the default browser across Linux, macOS, and Windows."""
+    try:
+        webbrowser.open(url)
+        return True
+    except Exception:
+        pass
+    for cmd in ("xdg-open", "open", "start", "google-chrome", "firefox"):
+        if shutil.which(cmd):
+            try:
+                subprocess.run([cmd, url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+                return True
+            except Exception:
+                pass
+    return False
+
+
+def open_path(path_str):
+    """Universally open a file or directory path across Linux, macOS, and Windows."""
+    path_str = str(path_str)
+    for cmd in ("xdg-open", "open", "start"):
+        if shutil.which(cmd):
+            try:
+                if cmd == "open" and not os.path.isdir(path_str) and os.path.exists(path_str):
+                    subprocess.run(["open", "-R", path_str], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+                    return True
+                subprocess.run([cmd, path_str], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=5)
+                return True
+            except Exception:
+                pass
+    try:
+        webbrowser.open(path_str)
+        return True
+    except Exception:
+        return False
 
 
 def run(cmd, **kw):
@@ -1818,7 +1855,7 @@ def cmd_reqs(argv):
     return 0
 
 
-@command("send", "Apre l'app PairDrop e seleziona gli APK nel Finder", "[app1 app2 ...]")
+@command("send", "Apre PairDrop e mostra gli APK nella cartella", "[app1 app2 ...]")
 def cmd_send(argv):
     os.chdir(ROOT)
     PATCHED.mkdir(parents=True, exist_ok=True)
@@ -1829,9 +1866,9 @@ def cmd_send(argv):
         ok = False
     if not ok:
         sub, dom = "pairdrop", "net"
-        run(["open", "https://%s.%s" % (sub, dom)])
+        open_url("https://%s.%s" % (sub, dom))
     if not argv:
-        run(["open", str(PATCHED)])
+        open_path(PATCHED)
         return 0
     targets = []
     for app in argv:
@@ -1843,7 +1880,11 @@ def cmd_send(argv):
                 targets.append(str(t))
         else:
             print("Attenzione: patched/%s.apk non trovato." % real)
-    run(["open", "-R"] + targets if targets else ["open", str(PATCHED)])
+    if targets:
+        for t in targets:
+            open_path(t)
+    else:
+        open_path(PATCHED)
     return 0
 
 
@@ -1949,7 +1990,7 @@ def cmd_download(argv):
     else:
         q = urllib.parse.quote_plus(label)
         print("Apro APKMirror per: %s (nessun vincolo di versione)" % label)
-    run(["open", "%s/?post_type=app_release&searchtype=apk&s=%s" % (base, q)])
+    open_url("%s/?post_type=app_release&searchtype=apk&s=%s" % (base, q))
     return 0
 
 
