@@ -276,82 +276,6 @@ _I18N = {
         "output_dir_current": "Current output directory: %s",
         "output_dir_usage": "Usage: output-dir <path> or output-dir reset",
         "output_dir_updated": "✅ Output directory updated to: %s",
-    },
-    "it": {
-        "welcome": "=== MORPHE PATCHER SUITE v%s ===",
-        "type_help": "Digita 'help' per la lista dei comandi o 'exit'/'quit' per uscire.",
-        "goodbye": "Arrivederci!",
-        "unknown_cmd": "Comando sconosciuto: '%s'. Digita 'help' per i comandi disponibili.",
-        "settings_usage": "Uso: settings [en|it]",
-        "settings_current": "Lingua corrente: %s. Usa 'settings en' o 'settings it' per cambiare.",
-        "settings_updated": "Lingua cambiata con successo in: %s (salvata permanentemente).",
-        "settings_invalid": "Lingua non valida '%s'. Lingue supportate: en, it",
-        "settings_menu_title": "=== IMPOSTAZIONI MORPHE ===",
-        "settings_current_lang": "Lingua Corrente: %s",
-        "settings_opt_lang": "1) Lingua / Language",
-        "settings_opt_exit": "0) Indietro / Esci",
-        "settings_choice": "Seleziona opzione [0-1]: ",
-        "settings_lang_prompt": "Seleziona lingua (en / it) [corrente: %s]: ",
-        "syntax_error": "Errore di sintassi: %s",
-        "interrupted": "Interrotto.",
-        "desc_history": "Mostra storico patch per app",
-        "desc_config": "Salva/carica configurazioni patch per app",
-        "desc_update": "Scarica ultime release .mpp (solo quelli presenti) e Morphe CLI",
-        "desc_search": "Cerca il pacchetto e verifica i .mpp locali",
-        "desc_list": "Elenca le singole patch e opzioni per un'app",
-        "desc_status": "Controlla se ci sono nuove versioni stabili per le tue app",
-        "desc_reqs": "Requisiti APK: Android min/target, CPU, densita, verdetto",
-        "desc_send": "Apre l'app PairDrop e seleziona gli APK nel Finder",
-        "desc_clean": "Senza argomenti pulisce i temp; con nomi elimina app e backup",
-        "desc_rollback": "Scambia l'APK attuale con quello in backup",
-        "desc_download": "Apre APKMirror sulla versione compatibile",
-        "desc_check": "Aggiorna .mpp/CLI e controlla stato app",
-        "desc_patch": "Estrae, patcha, firma, backup e registro (output atomico)",
-        "desc_mpp_health": "Esegue health check e verifica integrità moduli .mpp e repo GitHub",
-        "desc_verify": "Verifica firma e integrità di un APK patchato",
-        "desc_interactive": "Avvia il menu interattivo guidato per patching e configurazione",
-        "desc_settings": "Visualizza o cambia la lingua dell'interfaccia (en/it)",
-        "desc_check_updates": "Controlla aggiornamenti di Morphe Patcher su GitHub",
-        "desc_output_dir": "Visualizza o imposta la directory di output personalizzata per gli APK patchati",
-        "desc_help": "Mostra questa guida",
-        "interactive_title": "=== MORPHE PATCHER SUITE - MENU INTERATTIVO ===",
-        "interactive_choose": "Scegli un'opzione:",
-        "interactive_opt_patch": "Patcha un'app (patch)",
-        "interactive_opt_status": "Mostra stato registro (status)",
-        "interactive_opt_health": "Health check moduli .mpp (mpp-health)",
-        "interactive_opt_verify": "Verifica firma APK (verify)",
-        "interactive_opt_update": "Aggiorna patch e strumenti (update)",
-        "interactive_opt_history": "Mostra storico patch (history)",
-        "interactive_opt_exit": "Esci",
-        "interactive_prompt": "Scelta [0-6]: ",
-        "interactive_app_prompt": "Nome o alias dell'app da patchare (es. youtube, spotify): ",
-        "interactive_verify_prompt": "Nome dell'app da verificare (es. youtube): ",
-        "interactive_history_prompt": "Nome dell'app per lo storico: ",
-        "interactive_invalid": "Scelta non valida.",
-        "interactive_exit_msg": "Arrivederci!",
-        "status_title": "┌─ 📱 STATO E AGGIORNAMENTI APPLICAZIONI TRACCIATE ──────────┐",
-        "status_no_registry": "ℹ️ Nessuna app registrata. Esegui prima il patch di un'app!",
-        "status_no_jar": "❌ Errore: Motore Morphe JAR non trovato in .morphe/.",
-        "status_cache_updated": "  ├─ 🔄 Cache moduli .mpp aggiornata (%d file analizzati)",
-        "status_cache_empty": "  └─ ⚠️ Cache .mpp vuota: nessun pacchetto indicizzato.",
-        "status_no_constraint": "  ├─ %s -> ⚪ Nessun vincolo di versione (modulo: %s)",
-        "status_official_support": "  ├─ %s -> 🟢 ORA SUPPORTO UFFICIALE per v.%s!",
-        "status_can_update": "  ├─ %s -> 🟢 Aggiornamento v.%s (stabile: v.%s) [%s]",
-        "status_already_aligned": "  ├─ %s -> ⚪ Già allineata alla v.%s stabile [%s]",
-        "status_exact_version_not_saved": "  ├─ %s -> 🟡 Versione esatta non registrata ('%s') | Stabile: v.%s [%s]",
-        "status_new_stable": "  ├─ %s -> 🚀 NUOVA STABILE v.%s disponibile (installata: v.%s) [%s]",
-        "status_not_supported_yet": "  └─ %s -> ⏳ In attesa di supporto (installata v.%s, stabile: v.%s) [%s]",
-        "check_updates_title": "=== CONTROLLO AGGIORNAMENTI (zenox1312/morphe-patcher-cli) ===",
-        "check_updates_current": "Versione corrente: %s",
-        "check_updates_latest": "Ultima release su GitHub: %s",
-        "check_updates_url": "URL della release: %s",
-        "check_updates_new": "🚀 Nuova versione disponibile: %s! (Corrente: %s)",
-        "check_updates_latest_ok": "✅ Stai usando l'ultima versione o una release di sviluppo.",
-        "check_updates_err": "❌ Impossibile controllare gli aggiornamenti: %s",
-        "output_dir_title": "=== DIRECTORY DI OUTPUT ===",
-        "output_dir_current": "Directory di output corrente: %s",
-        "output_dir_usage": "Uso: output-dir <percorso> oppure output-dir reset",
-        "output_dir_updated": "✅ Directory di output aggiornata a: %s",
     }
 }
 
@@ -400,19 +324,19 @@ def config_delete(app):
 
 def config_list():
     if not CONFIG_DIR.is_dir():
-        print("Nessuna configurazione salvata.")
+        print("No saved configurations.")
         return
     files = sorted(CONFIG_DIR.glob("*.json"))
     if not files:
-        print("Nessuna configurazione salvata.")
+        print("No saved configurations.")
         return
-    print("=== CONFIGURAZIONI SALVATE ===")
+    print("=== SAVED CONFIGURATIONS ===")
     for f in files:
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
             print("%-15s -> %s" % (data.get("app", f.stem), data.get("flags", "")))
         except Exception:
-            print("%-15s -> (errore lettura)" % f.stem)
+            print("%-15s -> (read error)" % f.stem)
 
 
 HISTORY_DIR = ROOT / ".morphe" / "history"
@@ -581,7 +505,7 @@ def run(cmd, **kw):
         return subprocess.run([str(c) for c in cmd], **kw)
     except FileNotFoundError as e:
         if cmd and cmd[0] == "java":
-            print(c_err("Errore: Java (JRE/JDK) non è installato o non è nel PATH. Impossibile eseguire i comandi Java (Morphe CLI)."))
+            print(c_err("Error: Java (JRE/JDK) is not installed or not in PATH. Cannot execute Java commands (Morphe CLI)."))
         raise
 
 
@@ -1027,7 +951,7 @@ def cache_update(quiet=False):
     
     use_java = bool(shutil.which("java") and jar)
     if not use_java:
-        logger.error("Errore: Java non disponibile o JAR non trovato. Impossibile analizzare i file .mpp senza Java.")
+        logger.error("Error: Java not available or JAR not found. Cannot analyze .mpp files without Java.")
         return 0, len(names)
 
     old_d = _cache_load()
@@ -1051,13 +975,13 @@ def cache_update(quiet=False):
 
         parsed = {}
         if not quiet:
-            logger.info("Analizzo %s con Java ...", name)
+            logger.info("Analyzing %s with Java ...", name)
         try:
             out = run(["java", "-jar", jar, "list-patches", "--patches", path, "-p", "-v"],
                       capture_output=True, text=True, timeout=600).stdout
             parsed = parse_listing(out)
         except Exception as e:
-            logger.error("Errore Java su %s: %s", name, e)
+            logger.error("Java error on %s: %s", name, e)
 
         new_mpps[name] = {
             "mtime": st.st_mtime,
@@ -1069,7 +993,7 @@ def cache_update(quiet=False):
     
     d = {"v": 1, "jar": jar, "mpps": new_mpps}
     if names and not any(d["mpps"].get(n, {}).get("pkgs") for n in names):
-        logger.warning("ATTENZIONE: nessun pacchetto estratto dai .mpp")
+        logger.warning("WARNING: no packages extracted from .mpp")
     _cache_save(d)
     return parsed_count, len(names)
 
@@ -1353,10 +1277,10 @@ def command(name, description="", usage=""):
     return decorator
 
 
-@command("history", "Mostra storico patch per app", "<app>")
+@command("history", "Show patch history for app", "<app>")
 def cmd_history(argv):
     if not argv:
-        print("Uso: mhistory <app> [--last N]")
+        print("Usage: mhistory <app> [--last N]")
         return 1
     app = argv[0]
     last = 5
@@ -1364,13 +1288,13 @@ def cmd_history(argv):
         try:
             last = int(argv[2])
         except ValueError:
-            print("Errore: --last richiede un numero")
+            print("Error: --last requires a number")
             return 1
     entries = history_read(app, last)
     if not entries:
-        print("Nessuno storico per '%s'." % app)
+        print("No history for '%s'." % app)
         return 0
-    print("=== STORICO PATCH: %s (ultime %d) ===" % (app, len(entries)))
+    print("=== PATCH HISTORY: %s (last %d) ===" % (app, len(entries)))
     for e in reversed(entries):
         ts = e.get("timestamp", "?")
         ver = e.get("version", "?")
@@ -1380,20 +1304,20 @@ def cmd_history(argv):
     return 0
 
 
-@command("config", "Salva/carica configurazioni patch per app")
+@command("config", "Save/load patch configurations for app")
 def cmd_config(argv):
     if not argv or argv[0] not in ("save", "load", "list", "delete"):
-        print("Uso: mconfig save <app> [flag...]")
-        print("     mconfig load <app>")
-        print("     mconfig list")
-        print("     mconfig delete <app>")
+        print("Usage: mconfig save <app> [flag...]")
+        print("       mconfig load <app>")
+        print("       mconfig list")
+        print("       mconfig delete <app>")
         return 1
     sub = argv[0]
     if sub == "list":
         config_list()
         return 0
     if len(argv) < 2:
-        print("Uso: mconfig %s <app> [flag...]" % sub)
+        print("Usage: mconfig %s <app> [flag...]" % sub)
         return 1
     app = argv[1]
     if sub == "save":
@@ -1403,7 +1327,7 @@ def cmd_config(argv):
         if flags:
             print("%s -> %s" % (app, flags))
         else:
-            print("Nessuna configurazione trovata per '%s'." % app)
+            print("No configuration found for '%s'." % app)
     elif sub == "delete":
         config_delete(app)
     return 0
@@ -1413,13 +1337,12 @@ def _process_repo(repo, src):
     try:
         url = gh_asset_url(repo, ".mpp")
         if not url:
-            return repo, False, src.get(repo, ""), None, "error", "API GitHub non raggiungibile o release assente"
+            return repo, False, src.get(repo, ""), None, "error", "GitHub API unreachable or release missing"
         fname = os.path.basename(url)
         old = src.get(repo, "")
         if fname in {v for k, v in src.items() if k != repo}:
             fname = "%s-%s" % (repo.split("/")[0], fname)
 
-        # Se il file .mpp non esiste né localmente come nome nuovo né come vecchio, l'utente lo ha rimosso -> lo saltiamo
         has_local = os.path.isfile(fname) or (old and os.path.isfile(old))
         if not has_local:
             return repo, True, old, fname, "skipped", None
@@ -1427,7 +1350,7 @@ def _process_repo(repo, src):
         if os.path.isfile(fname) and old == fname:
             return repo, True, old, fname, "unchanged", None
         if not download_to(url, fname):
-            return repo, False, old, fname, "error", "Errore durante il download dell'asset .mpp"
+            return repo, False, old, fname, "error", "Error downloading .mpp asset"
         try:
             with zipfile.ZipFile(fname) as z:
                 ok = bool(z.namelist())
@@ -1436,7 +1359,7 @@ def _process_repo(repo, src):
         if not ok:
             if os.path.exists(fname):
                 os.remove(fname)
-            return repo, False, old, fname, "error", "File .mpp scaricato non è un archivio ZIP valido"
+            return repo, False, old, fname, "error", "Downloaded .mpp file is not a valid ZIP archive"
         if old and old != fname and os.path.isfile(old):
             trash(old)
         return repo, True, old, fname, "updated", None
@@ -1444,16 +1367,16 @@ def _process_repo(repo, src):
         return repo, False, src.get(repo, ""), None, "error", str(e)
 
 
-@command("update", "Scarica ultime release .mpp (solo quelli presenti) e Morphe CLI")
+@command("update", "Download latest .mpp releases (only present ones) and Morphe CLI")
 def cmd_update(argv):
     MPPDIR.mkdir(parents=True, exist_ok=True)
     try:
         os.chdir(MPPDIR)
     except OSError as e:
-        die("Impossibile accedere alla directory delle patch: %s" % e)
+        die("Cannot access patch directory: %s" % e)
 
-    print("\n" + c_bold("=== 1/3 AGGIORNAMENTO MODULI PATCH (.mpp) ==="))
-    print(c("Controllo concorrente su %d repository GitHub..." % len(REPOS), "36"))
+    print("\n" + c_bold("=== 1/3 .MPP PATCH MODULES UPDATE ==="))
+    print(c("Concurrent check on %d GitHub repositories..." % len(REPOS), "36"))
 
     src = sources_read()
     results = []
@@ -1473,68 +1396,68 @@ def cmd_update(argv):
         if action == "skipped":
             continue
 
-        old_display = old_file or "(nessuno)"
-        new_display = new_file or "(sconosciuto)"
+        old_display = old_file or "(none)"
+        new_display = new_file or "(unknown)"
 
         if success:
             if action == "updated":
                 updated_count += 1
                 sources_set(repo, new_file)
                 print("  " + c_ok("✨ ") + c_bold(repo))
-                print("     └─ Vecchio : %s" % c(old_display, "33"))
-                print("     └─ Nuovo   : %s" % c_ok(new_display))
+                print("     └─ Old     : %s" % c(old_display, "33"))
+                print("     └─ New     : %s" % c_ok(new_display))
             else:
                 unchanged_count += 1
                 print("  " + c("🔄 ", "36") + repo)
-                print("     └─ File    : %s %s" % (new_display, c("(già aggiornato)", "36")))
+                print("     └─ File    : %s %s" % (new_display, c("(already updated)", "36")))
         else:
             fail_count += 1
             print("  " + c_err("❌ ") + c_bold(repo))
-            print("     └─ Errore  : %s" % c_err(err_msg or "Fallimento sconosciuto"))
+            print("     └─ Error   : %s" % c_err(err_msg or "Unknown failure"))
 
     if fail_count > 0:
-        print(c_warn("\n[!] Aggiornamento .mpp completato: %d aggiornati, %d invariati, %d falliti." % (updated_count, unchanged_count, fail_count)))
+        print(c_warn("\n[!] .mpp update completed: %d updated, %d unchanged, %d failed." % (updated_count, unchanged_count, fail_count)))
     else:
-        print(c_ok("\n[✓] Tutti i moduli .mpp sono aggiornati (%d aggiornati, %d invariati)." % (updated_count, unchanged_count)))
+        print(c_ok("\n[✓] All .mpp modules are updated (%d updated, %d unchanged)." % (updated_count, unchanged_count)))
 
     time.sleep(0.4)
-    print("\n" + c_bold("=== 2/3 AGGIORNAMENTO MORPHE CLI ==="))
+    print("\n" + c_bold("=== 2/3 MORPHE CLI UPDATE ==="))
     os.chdir(MPPDIR)
     old_jar = mpp_jar()
-    old_jar_name = os.path.basename(old_jar) if old_jar else "(nessun JAR trovato)"
-    print(f"  • Versione attuale: {c(old_jar_name, '33')}")
+    old_jar_name = os.path.basename(old_jar) if old_jar else "(no JAR found)"
+    print(f"  • Current version: {c(old_jar_name, '33')}")
     
     url = gh_asset_url("MorpheApp/morphe-desktop", ".jar", "morphe-desktop-")
     if url:
         new_jar_name = os.path.basename(url)
         if old_jar and os.path.isfile(old_jar) and os.path.getsize(old_jar) > 0 and old_jar_name == new_jar_name:
-            print(c(f"  🔄 Morphe CLI già aggiornato ({new_jar_name}).", "36"))
+            print(c(f"  🔄 Morphe CLI already updated ({new_jar_name}).", "36"))
         else:
-            print(f"  • Scarico nuova Morphe CLI ({new_jar_name})...")
+            print(f"  • Downloading new Morphe CLI ({new_jar_name})...")
             if download_to(url, new_jar_name):
-                print(c_ok(f"  ✨ Morphe CLI installata: {new_jar_name}"))
+                print(c_ok(f"  ✨ Morphe CLI installed: {new_jar_name}"))
                 if old_jar and os.path.basename(old_jar) != new_jar_name:
                     trash(old_jar)
-                    print(f"     └─ Cestino : Spostato vecchio {os.path.basename(old_jar)}")
-                print(f"     └─ Vecchio : {old_jar_name}")
-                print(f"     └─ Nuovo   : {c_ok(new_jar_name)}")
+                    print(f"     └─ Trash   : Moved old {os.path.basename(old_jar)}")
+                print(f"     └─ Old     : {old_jar_name}")
+                print(f"     └─ New     : {c_ok(new_jar_name)}")
             else:
-                print(c_err("  ❌ Errore download Morphe CLI (versione precedente mantenuta)."))
+                print(c_err("  ❌ Error downloading Morphe CLI (previous version kept)."))
     else:
-        print(c_warn("  ⚠️ Impossibile recuperare URL di Morphe CLI da GitHub."))
+        print(c_warn("  ⚠️ Cannot retrieve Morphe CLI URL from GitHub."))
 
     time.sleep(0.4)
-    print("\n" + c_bold("=== 3/3 AGGIORNAMENTO CACHE ANALISI .MPP ==="))
+    print("\n" + c_bold("=== 3/3 .MPP ANALYSIS CACHE UPDATE ==="))
     try:
         changed, total = cache_update(quiet=True)
-        print(c_ok(f"  ✓ Cache sincronizzata con successo!"))
-        print(f"     └─ File .mpp analizzati : {changed}")
-        print(f"     └─ Moduli totali gestiti : {total}")
+        print(c_ok(f"  ✓ Cache synchronized successfully!"))
+        print(f"     └─ .mpp files analyzed : {changed}")
+        print(f"     └─ Total modules managed : {total}")
     except Exception as e:
-        print(c_err(f"  ❌ Errore aggiornamento cache: {e}"))
+        print(c_err(f"  ❌ Error updating cache: {e}"))
         
     print("\n" + c_bold("════════════════════════════════════════════════════════════"))
-    print(c_ok("✨ AGGIORNAMENTO GENERALE COMPLETATO CON SUCCESSO!"))
+    print(c_ok("✨ GENERAL UPDATE COMPLETED SUCCESSFULLY!"))
     print(c_bold("════════════════════════════════════════════════════════════"))
     return 0
 
@@ -1558,13 +1481,13 @@ def play_search(q):
     return seen[:5]
 
 
-@command("search", "Cerca il pacchetto e verifica i .mpp locali", "<nome>")
+@command("search", "Search for package and verify local .mpp files", "<name>")
 def cmd_search(argv):
     if not argv:
-        die("Uso: msearch <nome_app_o_pacchetto>")
+        die("Usage: msearch <app_name_or_package>")
     os.chdir(ROOT)
     if not mpp_jar():
-        die("Morphe JAR non trovato.")
+        die("Morphe JAR not found.")
     cache_update(quiet=True)
     q = argv[0]
     ql = q.lower().strip()
@@ -1574,7 +1497,7 @@ def cmd_search(argv):
             if "." in item and item not in pkgs:
                 pkgs.append(item)
     if not pkgs:
-        print("Cerco package name per '%s'..." % q)
+        print("Searching package name for '%s'..." % q)
         pkgs = play_search(q)
         if not pkgs and ql in APP_ALIASES:
             for item in APP_ALIASES[ql]:
@@ -1586,9 +1509,9 @@ def cmd_search(argv):
         for name, cnt, vers in cache_search(pkg):
             found = True
             repo = repo_of.get(name, "")
-            print("=== %s%s (%d patch) -> %s ===" % (name, " [%s]" % repo if repo else "", cnt, pkg))
+            print("=== %s%s (%d patches) -> %s ===" % (name, " [%s]" % repo if repo else "", cnt, pkg))
             if vers:
-                print("  Versioni compatibili:")
+                print("  Compatible versions:")
                 for v in sort_versions(vers):
                     print("    %s" % v)
         if found:
@@ -1597,24 +1520,24 @@ def cmd_search(argv):
         for name, cnt, hits in cache_fuzzy(q):
             found = True
             repo = repo_of.get(name, "")
-            print("=== %s%s (%d patch) ===" % (name, " [%s]" % repo if repo else "", cnt))
+            print("=== %s%s (%d patches) ===" % (name, " [%s]" % repo if repo else "", cnt))
             for p in hits:
                 print("  Package: %s" % p)
     if not found:
         if pkgs:
-            print("Nessuna patch trovata per '%s' (cercato: %s) nei tuoi .mpp." % (q, " ".join(pkgs)))
+            print("No patches found for '%s' (searched: %s) in your .mpp files." % (q, " ".join(pkgs)))
         else:
-            print("Nessuna patch trovata per '%s' nei tuoi .mpp." % q)
+            print("No patches found for '%s' in your .mpp files." % q)
     return 0
 
 
-@command("list", "Elenca le singole patch e opzioni per un'app", "<nome>")
+@command("list", "List individual patches and options for an app", "<name>")
 def cmd_list(argv):
     if not argv:
-        die("Uso: mlist <nome_app_o_pacchetto>")
+        die("Usage: mlist <app_name_or_package>")
     os.chdir(ROOT)
     if not mpp_jar():
-        die("Morphe JAR non trovato.")
+        die("Morphe JAR not found.")
     cache_update(quiet=True)
     cand = {n for n, _, _ in cache_fuzzy(argv[0])}
     found = False
@@ -1627,7 +1550,7 @@ def cmd_list(argv):
                 if q in " ".join(p["pkgs"]).lower() or q in p["name"].lower()]
         if hits:
             found = True
-            print("=== PATCH IN: %s ===" % base)
+            print("=== PATCHES IN: %s ===" % base)
             for p in hits:
                 print("Name: %s" % p["name"])
                 if p["desc"]:
@@ -1637,7 +1560,7 @@ def cmd_list(argv):
                     print("Package name: %s" % pk)
                 print("")
     if not found:
-        print("Nessuna patch trovata per '%s' nei tuoi .mpp." % argv[0])
+        print("No patches found for '%s' in your .mpp files." % argv[0])
     return 0
 
 
@@ -1766,10 +1689,10 @@ def _reqs_put(f, info):
     atomic_write(CACHE_REQS, "\n".join(rows) + "\n")
 
 
-@command("reqs", "Requisiti APK: Android min/target, CPU, densita, verdetto", "<app|file.apk>")
+@command("reqs", "APK requirements: min/target Android, CPU, density, verdict", "<app|file.apk>")
 def cmd_reqs(argv):
     if not argv:
-        die("Uso: mreqs <nome_app oppure percorso/file.apk>")
+        die("Usage: mreqs <app_name_or_path/file.apk>")
     p = Path(argv[0]).expanduser()
     f = ""
     if p.is_file():
@@ -1780,7 +1703,7 @@ def cmd_reqs(argv):
         if cand.is_file():
             f = str(cand)
     if not f:
-        die("Nessun APK trovato per '%s' (ne' in patched/ ne' come percorso)." % argv[0])
+        die("No APK found for '%s' (neither in patched/ nor as path)." % argv[0])
     info = _reqs_get(f)
     if info is None:
         try:
@@ -1808,28 +1731,28 @@ def cmd_reqs(argv):
     mn, tg = nz(info.get("minSdk")), nz(info.get("targetSdk"))
     abis, dens = nz(info.get("abis")), nz(info.get("dens"))
     resobf = info.get("resobf") or "0"
-    print("=== REQUISITI: %s ===" % os.path.basename(f))
-    print("Package        : %s" % (nz(info.get("package")) or "n/d"))
-    print("Versione       : %s (%s)" % (nz(info.get("versionName")) or "n/d", human_size(f)))
-    print("Android minimo : %s" % ("%s = %s" % (mn, android_name(mn)) if mn else "n/d"))
-    print("Android target : %s" % ("%s = %s" % (tg, android_name(tg)) if tg else "n/d"))
+    print("=== REQUIREMENTS: %s ===" % os.path.basename(f))
+    print("Package        : %s" % (nz(info.get("package")) or "n/a"))
+    print("Version        : %s (%s)" % (nz(info.get("versionName")) or "n/a", human_size(f)))
+    print("Minimum Android: %s" % ("%s = %s" % (mn, android_name(mn)) if mn else "n/a"))
+    print("Target Android : %s" % ("%s = %s" % (tg, android_name(tg)) if tg else "n/a"))
     abi_ok = True
     if resobf == "2":
-        print("CPU            : n/d (manifest non leggibile col parser: usato APKEditor)")
+        print("CPU            : n/a (manifest not readable with parser: used APKEditor)")
     elif not abis:
-        print("CPU            : universale (nessuna libreria nativa: gira su qualsiasi architettura)")
+        print("CPU            : universal (no native libraries: runs on any architecture)")
     else:
         lst = [a for a in abis.split(",") if a]
         print("CPU            : %s" % ", ".join(abi_name(a) for a in lst))
         abi_ok = any(a in ("arm64-v8a", "armeabi-v7a") for a in lst)
     if dens:
-        print("Densita        : %s" % ", ".join(dens.split(",")))
+        print("Density        : %s" % ", ".join(dens.split(",")))
     elif resobf == "1":
-        print("Densita        : n/d (build con risorse rinominate/offuscate)")
+        print("Density        : n/a (build with renamed/obfuscated resources)")
     elif resobf == "2":
-        print("Densita        : n/d (manifest non leggibile col parser)")
+        print("Density        : n/a (manifest not readable with parser)")
     else:
-        print("Densita        : complete (risorse non splittate per densita)")
+        print("Density        : complete (resources not split by density)")
     dev_ok = True
     if mn:
         try:
@@ -1837,18 +1760,18 @@ def cmd_reqs(argv):
         except ValueError:
             dev_ok = True
     if dev_ok and abi_ok:
-        print("Verdetto %s: INSTALLABILE" % DEV_LABEL)
+        print("Verdict %s: INSTALLABLE" % DEV_LABEL)
     else:
         motivi = []
         if not dev_ok:
-            motivi.append("richiede %s" % android_name(mn))
+            motivi.append("requires %s" % android_name(mn))
         if not abi_ok:
-            motivi.append("nessuna libreria ARM compatibile")
-        print("Verdetto %s: NON installabile (%s)" % (DEV_LABEL, "; ".join(motivi)))
+            motivi.append("no compatible ARM libraries")
+        print("Verdict %s: NOT installable (%s)" % (DEV_LABEL, "; ".join(motivi)))
     return 0
 
 
-@command("send", "Apre PairDrop e mostra gli APK nella cartella", "[app1 app2 ...]")
+@command("send", "Open PairDrop and show APKs in folder", "[app1 app2 ...]")
 def cmd_send(argv):
     os.chdir(ROOT)
     PATCHED.mkdir(parents=True, exist_ok=True)
@@ -1872,7 +1795,7 @@ def cmd_send(argv):
             if str(t) not in targets:
                 targets.append(str(t))
         else:
-            print("Attenzione: patched/%s.apk non trovato." % real)
+            print("Warning: patched/%s.apk not found." % real)
     if targets:
         for t in targets:
             open_path(t)
@@ -1881,7 +1804,7 @@ def cmd_send(argv):
     return 0
 
 
-@command("clean", "Senza argomenti pulisce i temp; con nomi elimina app e backup", "[app1 app2 ...]")
+@command("clean", "Without args cleans temp; with names deletes app and backup", "[app1 app2 ...]")
 def cmd_clean(argv):
     os.chdir(ROOT)
     if not argv:
@@ -1893,7 +1816,7 @@ def cmd_clean(argv):
                     os.remove(f)
                 except OSError:
                     pass
-        print("File temporanei puliti.")
+        print("Temporary files cleaned.")
         return 0
     for app in argv:
         row = reg_find_any(app)
@@ -1911,59 +1834,59 @@ def cmd_clean(argv):
             reg_remove(match_row["app"])
             trovato = True
         if trovato:
-            print("Rimossa '%s' (APK, backup nel Cestino e riga registro eliminata)." % real)
+            print("Removed '%s' (APK, backup in Trash, and registry entry deleted)." % real)
         else:
-            print("Nessun file o voce nel registro trovata per '%s'." % app)
+            print("No file or registry entry found for '%s'." % app)
     return 0
 
 
-@command("rollback", "Scambia l'APK attuale con quello in backup", "<app>")
+@command("rollback", "Swap current APK with backup", "<app>")
 def cmd_rollback(argv):
     if not argv:
-        die("Uso: mrollback <nome_app>")
+        die("Usage: mrollback <app_name>")
     os.chdir(ROOT)
     row = reg_find_any(argv[0])
     real = row["app"] if row else argv[0]
     bak, cur = BACKUP / (real + ".apk"), PATCHED / (real + ".apk")
     if not bak.is_file():
-        die("Nessun backup trovato per '%s' in %s." % (real, bak))
+        die("No backup found for '%s' in %s." % (real, bak))
     if cur.is_file():
         swap = Path(str(cur) + ".swap")
         try:
             os.replace(str(cur), str(swap))
         except OSError:
-            die("Errore: impossibile spostare l'APK attuale.")
+            die("Error: cannot move current APK.")
         try:
             os.replace(str(bak), str(cur))
         except OSError:
             os.replace(str(swap), str(cur))
-            die("Errore durante il ripristino: situazione originale recuperata.")
+            die("Error during restore: original situation recovered.")
         try:
             os.replace(str(swap), str(bak))
         except OSError:
-            print("Attenzione: ripristino riuscito, ma il vecchio APK e' rimasto in %s." % swap)
+            print("Warning: restore successful, but old APK remained in %s." % swap)
     else:
         try:
             os.replace(str(bak), str(cur))
         except OSError:
-            die("Errore durante il ripristino del backup per '%s'." % real)
+            die("Error restoring backup for '%s'." % real)
     try:
-        ver = axml_info(cur).get("versionName") or "sconosciuta"
+        ver = axml_info(cur).get("versionName") or "unknown"
     except Exception:
-        ver = "sconosciuta"
+        ver = "unknown"
     r = reg_find_any(real)
     if r:
         r["ver"] = ver
         r["mode"] = "rollback [%s]" % r["flags"] if r["flags"] else "rollback"
         reg_upsert(r)
-    print("Ripristinato backup per '%s' (v. %s), versione precedente in backup (flag conservati)." % (real, ver))
+    print("Restored backup for '%s' (v. %s), previous version in backup (flags kept)." % (real, ver))
     return 0
 
 
-@command("download", "Apre APKMirror sulla versione compatibile", "<app>")
+@command("download", "Open APKMirror on compatible version", "<app>")
 def cmd_download(argv):
     if not argv:
-        die("Uso: mdownload <nome_app_o_pacchetto>")
+        die("Usage: mdownload <app_name_or_package>")
     os.chdir(ROOT)
     cache_update(quiet=True)
     row = reg_find_any(argv[0])
@@ -1979,15 +1902,15 @@ def cmd_download(argv):
     if latest:
         clean = re.sub(r"-(release|beta|alpha|rc|googleplay|arm64.*)", "", latest, flags=re.I)
         q = urllib.parse.quote_plus("%s %s" % (label, clean))
-        print("Apro APKMirror per: %s (v. %s -> cerco %s)" % (label, latest, clean))
+        print("Opening APKMirror for: %s (v. %s -> searching %s)" % (label, latest, clean))
     else:
         q = urllib.parse.quote_plus(label)
-        print("Apro APKMirror per: %s (nessun vincolo di versione)" % label)
+        print("Opening APKMirror for: %s (no version constraint)" % label)
     open_url("%s/?post_type=app_release&searchtype=apk&s=%s" % (base, q))
     return 0
 
 
-@command("check", "Aggiorna .mpp/CLI/APKEditor e controlla stato app")
+@command("check", "Update .mpp/CLI/APKEditor and check app status")
 def cmd_check(argv):
     return cmd_update([]) or cmd_status([])
 
@@ -2111,16 +2034,16 @@ def find_input(app):
     return str(ultimo)
 
 
-@command("patch", "Estrae, patcha, firma, backup e registro (output atomico)", "<app> [opzioni]")
+@command("patch", "Extracts, patches, signs, backups and registers (atomic output)", "<app> [options]")
 def cmd_patch(argv):
     if not argv or argv[0].startswith("-") or "/" in argv[0]:
-        print("Uso: mpatch <nome_app> [opzioni_morphe]")
-        print("Nota: il nome dell'app deve essere il primo argomento senza '/' (es. mpatch youtube -f)")
+        print("Usage: mpatch <app_name> [morphe_options]")
+        print("Note: app name must be the first argument without '/' (e.g. mpatch youtube -f)")
         return 1
     os.chdir(ROOT)
     jar = mpp_jar()
     if not jar:
-        die("Morphe JAR mancante.")
+        die("Morphe JAR missing.")
     app = argv[0]
     row = reg_find_any(app)
     if row:
@@ -2135,8 +2058,8 @@ def cmd_patch(argv):
     if f is None:
         return 0
     if not f:
-        die("Nessun file APK/APKM/XAPK/APKS in Downloads.")
-    print("Elaboro: %s" % os.path.basename(f))
+        die("No APK/APKM/XAPK/APKS file in Downloads.")
+    print("Processing: %s" % os.path.basename(f))
     pkg = ver = ""
     try:
         info = axml_info(f)
@@ -2157,12 +2080,12 @@ def cmd_patch(argv):
                     ver = m.group(1)
             except Exception:
                 pass
-    ver = ver or "sconosciuta"
-    print("Pacchetto rilevato: %s (v. %s)" % (pkg, ver))
+    ver = ver or "unknown"
+    print("Detected package: %s (v. %s)" % (pkg, ver))
     if row and pkg and row["pkg"] and pkg != row["pkg"]:
-        print("ATTENZIONE: il file scelto ha package '%s', ma '%s' nel registro e' '%s'." % (pkg, app, row["pkg"]))
-        print("Puo' essere un APK sbagliato (es. youtube vs youtube-music) o un cambio package ufficiale.")
-        if not ask("Continuo comunque? [s/N]: ", default_yes=False):
+        print("WARNING: selected file has package '%s', but '%s' in registry is '%s'." % (pkg, app, row["pkg"]))
+        print("Could be a wrong APK (e.g. youtube vs youtube-music) or an official package change.")
+        if not ask("Continue anyway? [y/N]: ", default_yes=False):
             return 1
     cache_update(quiet=True)
     cands = cache_lookup(pkg)
@@ -2172,35 +2095,35 @@ def cmd_patch(argv):
             if n:
                 cands.append((os.path.basename(m), n))
     if not cands:
-        die("Nessuna patch trovata per %s" % pkg)
+        die("No patches found for %s" % pkg)
     if len(cands) == 1:
         mpp = str(MPPDIR / cands[0][0])
     else:
-        print("Trovati piu pacchetti patch:")
+        print("Found multiple patch packages:")
         for i, (nm, cnt) in enumerate(cands, 1):
-            print("  %d) %s (%d patch)" % (i, nm, cnt))
+            print("  %d) %s (%d patches)" % (i, nm, cnt))
         try:
-            prompt_str = "Scegli numero [1-%d] (Invio = 1): " % len(cands)
+            prompt_str = "Choose number [1-%d] (Enter = 1): " % len(cands)
             sc = get_single_key(prompt_str).strip()
             if not sc or sc == "\n":
                 sc = "1"
         except (EOFError, KeyboardInterrupt):
             sc = "1"
         if not sc.isdigit() or not 1 <= int(sc) <= len(cands):
-            die("Scelta non valida, annullo.")
+            die("Invalid choice, aborting.")
         mpp = str(MPPDIR / cands[int(sc) - 1][0])
     mpp_name = os.path.basename(mpp)
-    print("Uso patch: %s" % mpp_name)
+    print("Using patch: %s" % mpp_name)
     resolved = resolve_entries(mpp, pkg, entries)
     if resolved is None:
-        print("Selezione patch non riuscita: annullo PRIMA di patchare (APK e backup intatti).")
+        print("Patch selection failed: aborting BEFORE patching (APK and backup intact).")
         return 1
     out = PATCHED / (app + ".apk")
     tmp = str(out) + ".tmp"
     args = ["java", "-jar", jar, "patch", "--patches", mpp, "--keystore", str(KEYSTORE)]
     args += others + resolved + ["--out", tmp, "app-base.apk"]
     if dry:
-        print("DRY-RUN, comando che verrebbe eseguito:")
+        print("DRY-RUN, command that would be executed:")
         print("  " + " ".join(shlex.quote(a) for a in args))
         return 0
     base = ROOT / "app-base.apk"
@@ -2211,20 +2134,20 @@ def cmd_patch(argv):
     else:
         ed = apked_jar()
         if not ed:
-            die("Serve APKEditor per fondere i bundle .apkm/.xapk/.apks.")
+            die("APKEditor required to merge .apkm/.xapk/.apks bundles.")
         r = run(["java", "-jar", ed, "m", "-f", "-i", f, "-o", str(base)])
         if r.returncode != 0 or not base.is_file() or base.stat().st_size == 0:
             if base.exists():
                 base.unlink()
-            die("Errore APKEditor durante il merge del bundle.")
+            die("APKEditor error during bundle merge.")
     if not base.is_file() or base.stat().st_size == 0:
-        die("Errore: app-base.apk non valido o vuoto.")
+        die("Error: app-base.apk invalid or empty.")
     BACKUP.mkdir(parents=True, exist_ok=True)
     had_prev = False
     if out.is_file():
         shutil.copyfile(str(out), str(BACKUP / (app + ".apk")))
         had_prev = True
-        print("Backup precedente salvato in patched/backup/%s.apk" % app)
+        print("Previous backup saved to patched/backup/%s.apk" % app)
     rf = ROOT / ".patch_result.json"
     if rf.exists():
         rf.unlink()
@@ -2242,7 +2165,7 @@ def cmd_patch(argv):
         for p in (tmp, str(base)):
             if os.path.exists(p):
                 os.remove(p)
-        print("\nInterrotto: APK precedente intatto.")
+        print("\nInterrupted: previous APK intact.")
         return 130
     zero = "Applying 0 patches" in "".join(log)
     applied = []
@@ -2254,31 +2177,31 @@ def cmd_patch(argv):
     if rc == 0 and os.path.isfile(tmp) and os.path.getsize(tmp) > 0 and not zero:
         os.replace(tmp, str(out))
         trash(f)
-        print("Originale spostato nel Cestino: %s" % os.path.basename(f))
+        print("Original moved to Trash: %s" % os.path.basename(f))
         all_args = others + resolved
         raw = " ".join(shlex.quote(a) for a in all_args)
         history_add(app, ver, mpp_name, raw)
         if base.exists():
             base.unlink()
-        mode = "forzato (-f)" if ("-f" in others or "--force" in others) else "stabile"
+        mode = "forced (-f)" if ("-f" in others or "--force" in others) else "stable"
         if raw:
             mode = "%s [%s]" % (mode, raw)
         reg_upsert(RegistryRow(app=app, pkg=pkg, ver=ver, mpp=mpp_name, mode=mode, flags=raw))
         generate_patch_report(app, pkg, ver, mpp_name, mode, applied, True, out)
-        print("Registro aggiornato: %s -> %s (%s, %s)" % (app, ver, mpp_name, mode))
+        print("Registry updated: %s -> %s (%s, %s)" % (app, ver, mpp_name, mode))
         if applied:
-            print("Patch applicate (%d): %s" % (len(applied), ", ".join(str(a) for a in applied)))
+            print("Applied patches (%d): %s" % (len(applied), ", ".join(str(a) for a in applied)))
         return 0
     for p in (tmp, str(base)):
         if os.path.exists(p):
             os.remove(p)
     if zero:
-        print("ATTENZIONE: Morphe ha applicato 0 patch (versione v.%s non compatibile senza -f)." % ver)
-        print("File originale mantenuto in Downloads. Riprova con: ppatch %s -f" % app)
+        print("WARNING: Morphe applied 0 patches (version v.%s not compatible without -f)." % ver)
+        print("Original file kept in Downloads. Retry with: mpatch %s -f" % app)
     else:
-        print("Errore durante il patching di '%s'. File originale mantenuto in Downloads." % app)
+        print("Error patching '%s'. Original file kept in Downloads." % app)
     if had_prev:
-        print("APK precedente rimasto intatto in patched/%s.apk (output atomico .tmp)." % app)
+        print("Previous APK remained intact in patched/%s.apk (.tmp atomic output)." % app)
     return 1
 
 
@@ -2315,26 +2238,26 @@ def generate_patch_report(app, pkg, ver, mpp_name, mode, applied_patches, succes
     atomic_write(md_path, md_content)
 
 
-@command("mpp-health", "Esegue health check e verifica integrità moduli .mpp e repo GitHub")
+@command("mpp-health", "Perform health check and verify integrity of .mpp modules and GitHub repos")
 def cmd_mpp_health(argv):
     print("=== MORPHE MPP HEALTH CHECK & REPO SYNC ===")
     src = sources_read()
     ok_count = 0
     fail_count = 0
     for repo in REPOS:
-        print(f"Controllo repo: {repo}...")
+        print(f"Checking repo: {repo}...")
         url = gh_asset_url(repo, ".mpp")
         if url:
-            print(f"  [OK] GitHub API raggiungibile -> Asset: {os.path.basename(url)}")
+            print(f"  [OK] GitHub API reachable -> Asset: {os.path.basename(url)}")
             ok_count += 1
         else:
-            print(f"  [WARN] Impossibile trovare release o asset .mpp per {repo}")
+            print(f"  [WARN] Could not find release or .mpp asset for {repo}")
             fail_count += 1
     
-    print("\nControllo file .mpp locali in %s:" % MPPDIR)
+    print("\nChecking local .mpp files in %s:" % MPPDIR)
     if MPPDIR.is_dir():
         mpp_files = list(MPPDIR.glob("*.mpp"))
-        print(f"Trovati {len(mpp_files)} file .mpp locali:")
+        print(f"Found {len(mpp_files)} local .mpp files:")
         for mf in mpp_files:
             size_kb = mf.stat().st_size // 1024
             try:
@@ -2342,55 +2265,55 @@ def cmd_mpp_health(argv):
                     valid = bool(z.namelist())
             except Exception:
                 valid = False
-            status = "✅ Valido (Zip)" if valid else "❌ Corrotto/Non valido"
+            status = "✅ Valid (Zip)" if valid else "❌ Corrupted/Invalid"
             print(f"  - {mf.name} ({size_kb} KB) -> {status}")
     else:
-        print("Directory MPP non esiste.")
-    print(f"\nHealth Check completato. Repo OK: {ok_count}, Falliti/Warning: {fail_count}")
+        print("MPP directory does not exist.")
+    print(f"\nHealth Check completed. Repo OK: {ok_count}, Failed/Warning: {fail_count}")
     return 0 if fail_count == 0 else 1
 
 
-@command("verify", "Verifica firma e integrità di un APK patchato", "<app>")
+@command("verify", "Verify signature and integrity of a patched APK", "<app>")
 def cmd_verify(argv):
     if not argv:
-        print("Uso: mverify <app>")
+        print("Usage: mverify <app>")
         return 1
     app = argv[0]
     out = PATCHED / (app + ".apk")
     if not out.is_file():
-        print(f"APK patchato non trovato per '{app}' in {out}")
+        print(f"Patched APK not found for '{app}' in {out}")
         return 1
-    print(f"Verifico APK: {out}")
+    print(f"Verifying APK: {out}")
     res = 1
     try:
         with zipfile.ZipFile(out) as z:
             bad = z.testzip()
             if bad:
-                print(f"❌ Errore integrità ZIP: file corrotto {bad}")
+                print(f"❌ ZIP integrity error: corrupted file {bad}")
                 return 1
-        print("✅ Integrità archivio ZIP: OK")
+        print("✅ ZIP archive integrity: OK")
         
         has_v1 = False
         with zipfile.ZipFile(out) as z:
             names = z.namelist()
             has_v1 = any(n.startswith("META-INF/") and n.endswith((".SF", ".RSA", ".DSA")) for n in names)
-        print(f"Firma JAR (v1): {'✅ Presente' if has_v1 else '❌ Assente'}")
+        print(f"JAR Signature (v1): {'✅ Present' if has_v1 else '❌ Missing'}")
         
         apksigner = shutil.which("apksigner")
         if apksigner:
             proc = subprocess.run([apksigner, "verify", "--verbose", str(out)], capture_output=True, text=True)
             print(proc.stdout)
             if proc.returncode == 0:
-                print("✅ apksigner verify: SUCCESSO")
+                print("✅ apksigner verify: SUCCESS")
                 res = 0
             else:
-                print(f"❌ apksigner verify fallito:\n{proc.stderr}")
+                print(f"❌ apksigner verify failed:\n{proc.stderr}")
                 res = 1
         else:
-            print("Nota: 'apksigner' non trovato nel PATH, verifica JAR completata.")
+            print("Note: 'apksigner' not found in PATH, JAR verification complete.")
             res = 0
     except Exception as e:
-        print(f"Errore durante la verifica: {e}")
+        print(f"Error during verification: {e}")
         res = 1
     return res
 
@@ -2482,45 +2405,24 @@ def cmd_output_dir(argv):
 
 
 def cmd_help(argv):
-    lang = get_lang()
-    if lang == "en":
-        print(c(f"=== MORPHE SUITE QUICK HELP (v{VERSION}) ===", "96"))
-        categories = [
-            ("🚀 PATCHING & CORE OPERATIONS", ["patch", "interactive", "verify", "reqs"]),
-            ("📱 STATUS & DISCOVERY", ["status", "history", "list", "search", "mpp-health"]),
-            ("🔄 UPDATES & MAINTENANCE", ["update", "check", "clean", "download", "rollback"]),
-            ("⚙️ CONFIGURATION & UTILITIES", ["config", "settings", "output-dir", "send", "check-updates", "help"])
-        ]
-        for cat_title, cmds in categories:
-            print(c(f"\n{cat_title}:", "1;36"))
-            for k in cmds:
-                if k in ORDER or k == "help":
-                    left = (k + " " + USAGE.get(k, "")).rstrip()
-                    desc = tr("desc_" + k.replace("-", "_"))
-                    print(f"  {c(f'{left:<24}', '36')} -> {desc}")
-        print("")
-        print(c('  💡 Tips:', '93'))
-        print('     -d/-e: partial name match (e.g. -d "skip lesson"); without value: interactive choice')
-        print('     patch <app> --dry-run   -> shows Morphe command without executing anything')
-    else:
-        print(c(f"=== GUIDA RAPIDA MORPHE SUITE (v{VERSION}) ===", "96"))
-        categories = [
-            ("🚀 PATCHING & OPERAZIONI PRINCIPALI", ["patch", "interactive", "verify", "reqs"]),
-            ("📱 STATO & RICERCA APPLICAZIONI", ["status", "history", "list", "search", "mpp-health"]),
-            ("🔄 AGGIORNAMENTI & MANUTENZIONE", ["update", "check", "clean", "download", "rollback"]),
-            ("⚙️ CONFIGURAZIONE & UTILITY", ["config", "settings", "output-dir", "send", "check-updates", "help"])
-        ]
-        for cat_title, cmds in categories:
-            print(c(f"\n{cat_title}:", "1;36"))
-            for k in cmds:
-                if k in ORDER or k == "help":
-                    left = (k + " " + USAGE.get(k, "")).rstrip()
-                    desc = tr("desc_" + k.replace("-", "_"))
-                    print(f"  {c(f'{left:<24}', '36')} -> {desc}")
-        print("")
-        print(c('  💡 Suggerimenti:', '93'))
-        print('     -d/-e: nome anche parziale (es. -d "skip lesson"); senza valore: scelta interattiva')
-        print('     patch <app> --dry-run   -> mostra il comando Morphe senza eseguire nulla')
+    print(c(f"=== MORPHE SUITE QUICK HELP (v{VERSION}) ===", "96"))
+    categories = [
+        ("🚀 PATCHING & CORE OPERATIONS", ["patch", "interactive", "verify", "reqs"]),
+        ("📱 STATUS & DISCOVERY", ["status", "history", "list", "search", "mpp-health"]),
+        ("🔄 UPDATES & MAINTENANCE", ["update", "check", "clean", "download", "rollback"]),
+        ("⚙️ CONFIGURATION & UTILITIES", ["config", "settings", "output-dir", "send", "check-updates", "help"])
+    ]
+    for cat_title, cmds in categories:
+        print(c(f"\n{cat_title}:", "1;36"))
+        for k in cmds:
+            if k in ORDER or k == "help":
+                left = (k + " " + USAGE.get(k, "")).rstrip()
+                desc = tr("desc_" + k.replace("-", "_"))
+                print(f"  {c(f'{left:<24}', '36')} -> {desc}")
+    print("")
+    print(c('  💡 Tips:', '93'))
+    print('     -d/-e: partial name match (e.g. -d "skip lesson"); without value: interactive choice')
+    print('     patch <app> --dry-run   -> shows Morphe command without executing anything')
     return 0
 
 
@@ -2529,7 +2431,7 @@ def cmd_install_wrappers(argv):
     if dest.is_file():
         bak = HOME / ".morphe_suite.zsh.pre-python.bak"
         shutil.copy2(str(dest), str(bak))
-        print("Backup del monolite zsh: %s" % bak)
+        print("Zsh monolith backup: %s" % bak)
     
     py_path = Path(__file__).resolve()
     lines = [
@@ -2538,7 +2440,7 @@ def cmd_install_wrappers(argv):
         'morphe() { python3 "$_MORPHE_PY" "$@"; }'
     ]
     atomic_write(dest, "\n".join(lines) + "\n")
-    print("Wrapper scritti in %s (puntano a %s)" % (dest, py_path))
+    print("Wrappers written to %s (pointing to %s)" % (dest, py_path))
 
     source_line = '[[ -f ~/.morphe_suite.zsh ]] && source ~/.morphe_suite.zsh'
     rc_files = [HOME / ".zshrc", HOME / ".bashrc", HOME / ".profile"]
@@ -2551,16 +2453,16 @@ def cmd_install_wrappers(argv):
                 if ".morphe_suite.zsh" not in content:
                     with open(rc, "a", encoding="utf-8") as f:
                         f.write("\n# Morphe Patcher Suite\n" + source_line + "\n")
-                    print("Aggiunto source a %s" % rc)
+                    print("Added source to %s" % rc)
                 else:
-                    print("%s già referenziato in %s" % (dest.name, rc))
+                    print("%s already referenced in %s" % (dest.name, rc))
             else:
                 atomic_write(rc, "# Morphe Patcher Suite\n" + source_line + "\n")
-                print("Creato %s con source a %s" % (rc, dest))
+                print("Created %s with source to %s" % (rc, dest))
         except Exception as e:
-            print("Impossibile aggiornare %s: %s" % (rc, e))
+            print("Unable to update %s: %s" % (rc, e))
 
-    print("Ricarica il terminale o esegui: source ~/.zshrc (o source ~/.bashrc)")
+    print("Reload the terminal or run: source ~/.zshrc (or source ~/.bashrc)")
     return 0
 
 
@@ -2614,16 +2516,15 @@ def interactive_shell():
                 print("\n" + tr("interrupted"))
                 rc = 130
             except PatcherError as pe:
-                logger.error("Errore Patcher: %s", pe)
+                logger.error("Patcher Error: %s", pe)
                 rc = 1
             dt = time.time() - t0
             if actual_cmd in ("update", "patch", "check", "batch") and "--dry-run" not in args:
-                lang = get_lang()
                 if rc == 0:
-                    msg = "%s completed in %.0fs" % (actual_cmd, dt) if lang == "en" else "%s completato in %.0fs" % (actual_cmd, dt)
+                    msg = "%s completed in %.0fs" % (actual_cmd, dt)
                     notify("Morphe ✅", msg)
                 else:
-                    msg = "%s failed (exit %d) in %.0fs" % (actual_cmd, rc, dt) if lang == "en" else "%s fallito (exit %d) in %.0fs" % (actual_cmd, rc, dt)
+                    msg = "%s failed (exit %d) in %.0fs" % (actual_cmd, rc, dt)
                     notify("Morphe ❌", msg)
         else:
             print(c_err(tr("unknown_cmd", cmd_name)))
@@ -2639,11 +2540,11 @@ def main(argv=None):
         print("Morphe Patcher Suite %s" % VERSION)
         return 0
     if argv[0] in ("-h", "--help", "help"):
-        print("Usa 'morphe' (senza argomenti) per avviare la shell interattiva.")
+        print("Use 'morphe' (without arguments) to start the interactive shell.")
         return 0
     
-    print(c_err("I comandi possono essere eseguiti solo all'interno della shell interattiva 'morphe'."))
-    print("Digita semplicemente 'morphe' per avviare la shell.")
+    print(c_err("Commands can only be executed inside the 'morphe' interactive shell."))
+    print("Simply type 'morphe' to start the shell.")
     return 1
 
 
