@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.4-dev.2"
+VERSION = "1.5.4-dev.4"
 HOME = Path.home()
 _env_root = os.environ.get("MORPHE_ROOT")
 ROOT = Path(_env_root).resolve() if _env_root else Path(__file__).resolve().parent
@@ -1030,9 +1030,25 @@ def cache_update(quiet=False):
         logger.error("Errore: Java non disponibile o JAR non trovato. Impossibile analizzare i file .mpp senza Java.")
         return 0, len(names)
 
-    d = {"v": 1, "jar": "", "mpps": {}}
+    old_d = _cache_load()
+    old_jar = old_d.get("jar", "")
+    old_mpps = old_d.get("mpps", {})
+    
+    new_mpps = {}
+    parsed_count = 0
+    jar_changed = (old_jar != jar)
+
     for path, name in zip(mpps, names):
         st = os.stat(path)
+        cached_entry = old_mpps.get(name, {})
+        
+        if (not jar_changed and 
+            cached_entry.get("mtime") == st.st_mtime and 
+            cached_entry.get("size") == st.st_size and
+            "pkgs" in cached_entry):
+            new_mpps[name] = cached_entry
+            continue
+
         parsed = {}
         if not quiet:
             logger.info("Analizzo %s con Java ...", name)
@@ -1043,14 +1059,19 @@ def cache_update(quiet=False):
         except Exception as e:
             logger.error("Errore Java su %s: %s", name, e)
 
-        d["mpps"][name] = {"mtime": st.st_mtime, "size": st.st_size,
-                           "pkgs": {p: {"count": v["count"], "versions": sorted(v["versions"])}
-                                    for p, v in parsed.items()}}
+        new_mpps[name] = {
+            "mtime": st.st_mtime,
+            "size": st.st_size,
+            "pkgs": {p: {"count": v["count"], "versions": sorted(v["versions"])}
+                     for p, v in parsed.items()}
+        }
+        parsed_count += 1
     
+    d = {"v": 1, "jar": jar, "mpps": new_mpps}
     if names and not any(d["mpps"].get(n, {}).get("pkgs") for n in names):
         logger.warning("ATTENZIONE: nessun pacchetto estratto dai .mpp")
     _cache_save(d)
-    return len(names), len(names)
+    return parsed_count, len(names)
 
 
 def _pick_pkg(pkgs, q):

@@ -1,8 +1,8 @@
-# 🚀 Morphe Patcher Suite v1.5.4-dev.3
+# 🚀 Morphe Patcher Suite v1.5.4-dev.4
 
-An advanced, high-performance interactive CLI orchestration tool and REPL shell designed to streamline patching Android applications using **Morphe CLI** with robust optimizations (dataclasses, thread pools, conditional ETag requests, and single-keypress navigation).
+An advanced, high-performance interactive CLI orchestration tool and REPL shell designed to streamline patching Android applications using **Morphe CLI** with robust optimizations (dataclasses, thread pools, conditional ETag requests, single-keypress navigation, and intelligent mtime/size/jar module caching).
 
-![Morphe Patcher](https://img.shields.io/badge/version-1.5.4--dev.3-blue.svg)
+![Morphe Patcher](https://img.shields.io/badge/version-1.5.4--dev.4-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8%2B-green.svg)
 ![License](https://img.shields.io/badge/license-MIT-yellow.svg)
 ![Language](https://img.shields.io/badge/lang-en-orange.svg)
