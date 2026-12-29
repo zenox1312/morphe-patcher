@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """MORPHE PATCHER SUITE 1.4.1 - core Python with Advanced Optimizations (Dataclasses, ThreadPool, Decorators, Logging, ETags)"""
-import glob, io, json, mmap, os, re, shlex, shutil, struct, subprocess, sys, time
+import glob, io, json, mmap, os, re, shlex, shutil, struct, subprocess, sys, time, threading
 import urllib.parse, urllib.request, urllib.error, zipfile
 import logging
 from pathlib import Path
@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.3-dev.3"
+VERSION = "1.5.3"
 HOME = Path.home()
 ROOT = Path(__file__).resolve().parent
 
@@ -990,46 +990,33 @@ def cache_update(quiet=False):
     jar = mpp_jar()
     mpps = sorted(glob.glob(str(MPPDIR / "*.mpp")))
     names = [os.path.basename(m) for m in mpps]
-    d = _cache_load()
-    fp = ""
-    if jar:
-        st = os.stat(jar)
-        fp = "%s|%d|%d" % (jar, st.st_mtime_ns, st.st_size)
-    if d.get("jar") != fp:
-        d = {"v": 1, "jar": fp, "mpps": {}}
-    if not shutil.which("java"):
-        if not quiet:
-            print(c_warn("   [!] Java non trovato nel PATH: analisi .mpp saltata (richiesto Java per Morphe CLI)."))
+    
+    use_java = bool(shutil.which("java") and jar)
+    if not use_java:
+        logger.error("Errore: Java non disponibile o JAR non trovato. Impossibile analizzare i file .mpp senza Java.")
         return 0, len(names)
-    changed = 0
+
+    d = {"v": 1, "jar": "", "mpps": {}}
     for path, name in zip(mpps, names):
         st = os.stat(path)
-        ent = d["mpps"].get(name)
-        if ent and ent.get("mtime") == st.st_mtime and ent.get("size") == st.st_size:
-            continue
-        if not jar:
-            break
+        parsed = {}
         if not quiet:
-            logger.info("Analizzo %s ...", name)
-        out = ""
+            logger.info("Analizzo %s con Java ...", name)
         try:
             out = run(["java", "-jar", jar, "list-patches", "--patches", path, "-p", "-v"],
                       capture_output=True, text=True, timeout=600).stdout
+            parsed = parse_listing(out)
         except Exception as e:
-            logger.error("Errore su %s: %s", name, e)
-        parsed = parse_listing(out)
+            logger.error("Errore Java su %s: %s", name, e)
+
         d["mpps"][name] = {"mtime": st.st_mtime, "size": st.st_size,
                            "pkgs": {p: {"count": v["count"], "versions": sorted(v["versions"])}
                                     for p, v in parsed.items()}}
-        changed += 1
-    for gone in [n for n in d["mpps"] if n not in names]:
-        del d["mpps"][gone]
-        changed += 1
-    if changed:
-        _cache_save(d)
+    
     if names and not any(d["mpps"].get(n, {}).get("pkgs") for n in names):
         logger.warning("ATTENZIONE: nessun pacchetto estratto dai .mpp")
-    return changed, len(names)
+    _cache_save(d)
+    return len(names), len(names)
 
 
 def _pick_pkg(pkgs, q):
@@ -1633,14 +1620,40 @@ def cmd_status(argv):
     if not mpp_jar():
         die(tr("status_no_jar"))
     print(tr("status_title"))
-    changed, _ = cache_update(quiet=True)
+    
+    # Spinner during cache update / Java analysis
+    stop_spinner = threading.Event()
+    spinner_frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
+    lang = get_lang()
+    loading_text = "Analisi moduli .mpp in corso (Java)..." if lang == "it" else "Analyzing .mpp modules (Java)..."
+    
+    def spin():
+        i = 0
+        while not stop_spinner.is_set():
+            sys.stdout.write(f"\r  🔄 {spinner_frames[i % len(spinner_frames)]} {loading_text}")
+            sys.stdout.flush()
+            time.sleep(0.1)
+            i += 1
+        sys.stdout.write("\r" + " " * (len(loading_text) + 10) + "\r")
+        sys.stdout.flush()
+
+    spinner_thread = threading.Thread(target=spin)
+    spinner_thread.start()
+    try:
+        changed, _ = cache_update(quiet=True)
+    finally:
+        stop_spinner.set()
+        spinner_thread.join()
+
     if changed:
         print(tr("status_cache_updated", changed))
     d = _cache_load()
     mpps_cache = d.get("mpps", {})
     if not mpps_cache:
         print(tr("status_cache_empty"))
-    for r in rows:
+    
+    total_rows = len(rows)
+    for idx, r in enumerate(rows):
         time.sleep(0.15)
         app, pkg, ver, cur, mode, flags = r["app"], r["pkg"], r["ver"], r["mpp"], r["mode"], r["flags"]
         pkg_data = mpps_cache.get(cur, {}).get("pkgs", {}).get(pkg)
@@ -1660,13 +1673,17 @@ def cmd_status(argv):
         clean_ver = METARE.sub("", ver)
         clean_list = [METARE.sub("", v) for v in supp]
         forced = ("forzato" in mode) or ("-f" in flags.split()) or ("--force" in flags.split())
+        
+        is_last = (idx == total_rows - 1)
+        prefix = "  └─" if is_last else "  ├─"
+        
         if not supp:
-            tmpl = tr("status_no_constraint")
+            tmpl = tr("status_no_constraint").replace("  ├─", prefix)
             print(c(tmpl % (app, cur), "36"))
         elif ver in supp or clean_ver in clean_list:
             if forced:
                 extra = " ".join(t for t in flags.split() if t not in ("-f", "--force"))
-                tmpl = tr("status_official_support")
+                tmpl = tr("status_official_support").replace("  ├─", prefix)
                 msg = tmpl % (app, ver)
                 if extra:
                     msg += f" (maint: {extra})" if get_lang() == "en" else f" mantenendo: {extra}"
@@ -1674,22 +1691,23 @@ def cmd_status(argv):
             else:
                 latest = latest_version(supp)
                 if ver != latest and clean_ver != METARE.sub("", latest):
-                    tmpl = tr("status_can_update")
+                    tmpl = tr("status_can_update").replace("  ├─", prefix)
                     print(c_ok(tmpl % (app, ver, latest, cur)))
                 else:
-                    tmpl = tr("status_already_aligned")
+                    tmpl = tr("status_already_aligned").replace("  ├─", prefix)
                     print(c(tmpl % (app, ver, cur), "36"))
         else:
             latest = latest_version(supp)
             if ver in ("ultima", "sconosciuta"):
-                tmpl = tr("status_exact_version_not_saved")
+                tmpl = tr("status_exact_version_not_saved").replace("  ├─", prefix)
                 print(c_warn(tmpl % (app, ver, latest, cur)))
             elif latest_version([ver, latest]) == latest and ver != latest:
-                tmpl = tr("status_new_stable")
+                tmpl = tr("status_new_stable").replace("  ├─", prefix)
                 print(c_ok(tmpl % (app, latest, ver, cur)))
             else:
-                tmpl = tr("status_not_supported_yet")
+                tmpl = tr("status_not_supported_yet").replace("  ├─", prefix)
                 print(c_warn(tmpl % (app, ver, latest, cur)))
+    print("└──────────────────────────────────────────────────────────┘")
     return 0
 
 
