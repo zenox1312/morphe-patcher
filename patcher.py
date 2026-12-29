@@ -55,9 +55,10 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.3"
+VERSION = "1.5.3-dev.4"
 HOME = Path.home()
-ROOT = Path(__file__).resolve().parent
+_env_root = os.environ.get("MORPHE_ROOT")
+ROOT = Path(_env_root).resolve() if _env_root else Path(__file__).resolve().parent
 
 def get_downloads_dir():
     for name in ("Downloads", "Scaricati", "Download"):
@@ -1619,7 +1620,7 @@ def cmd_status(argv):
         return 0
     if not mpp_jar():
         die(tr("status_no_jar"))
-    print(tr("status_title"))
+    print(c(tr("status_title"), "96"))
     
     # Spinner during cache update / Java analysis
     stop_spinner = threading.Event()
@@ -1679,7 +1680,7 @@ def cmd_status(argv):
         
         if not supp:
             tmpl = tr("status_no_constraint").replace("  ├─", prefix)
-            print(c(tmpl % (app, cur), "36"))
+            print(c(tmpl % (app, cur), "96"))
         elif ver in supp or clean_ver in clean_list:
             if forced:
                 extra = " ".join(t for t in flags.split() if t not in ("-f", "--force"))
@@ -1687,12 +1688,12 @@ def cmd_status(argv):
                 msg = tmpl % (app, ver)
                 if extra:
                     msg += f" (maint: {extra})" if get_lang() == "en" else f" mantenendo: {extra}"
-                print(c_ok(msg + f" ({cur})"))
+                print(c(msg + f" ({cur})", "92"))
             else:
                 latest = latest_version(supp)
                 if ver != latest and clean_ver != METARE.sub("", latest):
                     tmpl = tr("status_can_update").replace("  ├─", prefix)
-                    print(c_ok(tmpl % (app, ver, latest, cur)))
+                    print(c(tmpl % (app, ver, latest, cur), "92"))
                 else:
                     tmpl = tr("status_already_aligned").replace("  ├─", prefix)
                     print(c(tmpl % (app, ver, cur), "36"))
@@ -1700,14 +1701,14 @@ def cmd_status(argv):
             latest = latest_version(supp)
             if ver in ("ultima", "sconosciuta"):
                 tmpl = tr("status_exact_version_not_saved").replace("  ├─", prefix)
-                print(c_warn(tmpl % (app, ver, latest, cur)))
+                print(c(tmpl % (app, ver, latest, cur), "93"))
             elif latest_version([ver, latest]) == latest and ver != latest:
                 tmpl = tr("status_new_stable").replace("  ├─", prefix)
-                print(c_ok(tmpl % (app, latest, ver, cur)))
+                print(c(tmpl % (app, latest, ver, cur), "92"))
             else:
                 tmpl = tr("status_not_supported_yet").replace("  ├─", prefix)
-                print(c_warn(tmpl % (app, ver, latest, cur)))
-    print("└──────────────────────────────────────────────────────────┘")
+                print(c(tmpl % (app, ver, latest, cur), "93"))
+    print(c("└──────────────────────────────────────────────────────────┘", "96"))
     return 0
 
 
@@ -2449,25 +2450,43 @@ def cmd_output_dir(argv):
 def cmd_help(argv):
     lang = get_lang()
     if lang == "en":
-        print("=== MORPHE SUITE QUICK HELP (v%s — %d commands) ===" % (VERSION, len(ORDER)))
-        for k in ORDER:
-            left = (k + " " + USAGE.get(k, "")).rstrip()
-            desc = tr("desc_" + k.replace("-", "_"))
-            print("  %-26s -> %s" % (left, desc))
-        print("  %-26s -> %s" % ("help", tr("desc_help")))
+        print(c(f"=== MORPHE SUITE QUICK HELP (v{VERSION}) ===", "96"))
+        categories = [
+            ("🚀 PATCHING & CORE OPERATIONS", ["patch", "interactive", "verify", "reqs"]),
+            ("📱 STATUS & DISCOVERY", ["status", "history", "list", "search", "mpp-health"]),
+            ("🔄 UPDATES & MAINTENANCE", ["update", "check", "clean", "download", "rollback"]),
+            ("⚙️ CONFIGURATION & UTILITIES", ["config", "settings", "output-dir", "send", "check-updates", "help"])
+        ]
+        for cat_title, cmds in categories:
+            print(c(f"\n{cat_title}:", "1;36"))
+            for k in cmds:
+                if k in ORDER or k == "help":
+                    left = (k + " " + USAGE.get(k, "")).rstrip()
+                    desc = tr("desc_" + k.replace("-", "_"))
+                    print(f"  {c(f'{left:<24}', '36')} -> {desc}")
         print("")
-        print('  -d/-e: partial name match (e.g. -d "skip lesson"); without value: interactive choice')
-        print("  patch <app> --dry-run   -> shows Morphe command without executing anything")
+        print(c('  💡 Tips:', '93'))
+        print('     -d/-e: partial name match (e.g. -d "skip lesson"); without value: interactive choice')
+        print('     patch <app> --dry-run   -> shows Morphe command without executing anything')
     else:
-        print("=== GUIDA RAPIDA MORPHE SUITE (v%s — %d comandi) ===" % (VERSION, len(ORDER)))
-        for k in ORDER:
-            left = (k + " " + USAGE.get(k, "")).rstrip()
-            desc = tr("desc_" + k.replace("-", "_"))
-            print("  %-26s -> %s" % (left, desc))
-        print("  %-26s -> %s" % ("help", tr("desc_help")))
+        print(c(f"=== GUIDA RAPIDA MORPHE SUITE (v{VERSION}) ===", "96"))
+        categories = [
+            ("🚀 PATCHING & OPERAZIONI PRINCIPALI", ["patch", "interactive", "verify", "reqs"]),
+            ("📱 STATO & RICERCA APPLICAZIONI", ["status", "history", "list", "search", "mpp-health"]),
+            ("🔄 AGGIORNAMENTI & MANUTENZIONE", ["update", "check", "clean", "download", "rollback"]),
+            ("⚙️ CONFIGURAZIONE & UTILITY", ["config", "settings", "output-dir", "send", "check-updates", "help"])
+        ]
+        for cat_title, cmds in categories:
+            print(c(f"\n{cat_title}:", "1;36"))
+            for k in cmds:
+                if k in ORDER or k == "help":
+                    left = (k + " " + USAGE.get(k, "")).rstrip()
+                    desc = tr("desc_" + k.replace("-", "_"))
+                    print(f"  {c(f'{left:<24}', '36')} -> {desc}")
         print("")
-        print('  -d/-e: nome anche parziale (es. -d "skip lesson"); senza valore: scelta interattiva')
-        print("  patch <app> --dry-run   -> mostra il comando Morphe senza eseguire nulla")
+        print(c('  💡 Suggerimenti:', '93'))
+        print('     -d/-e: nome anche parziale (es. -d "skip lesson"); senza valore: scelta interattiva')
+        print('     patch <app> --dry-run   -> mostra il comando Morphe senza eseguire nulla')
     return 0
 
 

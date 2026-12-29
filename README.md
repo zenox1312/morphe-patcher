@@ -1,8 +1,8 @@
-# 🚀 Morphe Patcher Suite v1.5.3
+# 🚀 Morphe Patcher Suite v1.5.3-dev.4
 
 An advanced, high-performance interactive CLI orchestration tool and REPL shell designed to streamline patching Android applications using **Morphe CLI** and **APKEditor** with robust optimizations (dataclasses, thread pools, conditional ETag requests, and single-keypress navigation).
 
-![Morphe Patcher](https://img.shields.io/badge/version-1.5.3-blue.svg)
+![Morphe Patcher](https://img.shields.io/badge/version-1.5.3--dev.4-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8%2B-green.svg)
 ![License](https://img.shields.io/badge/license-MIT-yellow.svg)
 ![Language](https://img.shields.io/badge/lang-en-orange.svg)
@@ -12,15 +12,12 @@ An advanced, high-performance interactive CLI orchestration tool and REPL shell 
 ## ✨ Key Features
 
 - **Interactive REPL Shell (`morphe`):** A dedicated, persistent terminal environment with built-in command auto-completion, colorized output, and rich interactive menus.
+- **Absolute Folder Flexibility (`MORPHE_ROOT`):** Full support for the `MORPHE_ROOT` environment variable, enabling installation and execution across arbitrary external directories with automatic local fallback.
+- **Categorized Help Menu (`help`):** Cleanly organized command reference grouped into logical sections (Patching & Core Operations, Status & Discovery, Updates & Maintenance, Configuration & Utilities) with icons and bilingual support.
+- **Refined Status Color Scheme (`status`):** Polished ANSI color palette (bright cyan boxes, bright green updates and official support, warm amber warnings) for superior status readability.
 - **Single-Keypress Navigation:** Instant keyboard response in interactive menus (`interactive`, `settings`, candidate selection, and confirmations) via raw terminal mode (`get_single_key`) without requiring Enter.
-- **English-Only Interface (`lang-en`):** Clean, streamlined English-only UI and documentation.
-- **New Update & Output Controls (`v1.5.3`):** Built-in GitHub release updates check (`check-updates`) and configurable custom output directories (`output-dir`).
-- **Robust Java-Free Handling:** Graceful detection and warning mechanisms for environments lacking Java, avoiding raw tracebacks or error log spam.
-- **Automated Multi-Shell Integration:** Seamlessly configures shell wrappers across `zsh`, `bash`, and `profile` environments.
-- **Smart Path Resolution:** Bulletproof absolute path and workspace root resolution (`ROOT` and `_MORPHE_PY`), independent of author-specific absolute paths.
-- **Portability:** Cross-platform trash management and robust download directory resolution.
-- **Comprehensive Verification & Health:** Includes APK signature verification (`verify`), system requirements analysis (`reqs`), and module health checks (`mpp-health`).
-- **Secure by Default:** Comprehensive `.gitignore` protecting sensitive keystores (`*.keystore`), build caches, and logs.
+- **Built-in Update & Output Controls:** GitHub release updates check (`check-updates`) and configurable custom output directories (`output-dir`).
+- **Robust Java-Free Handling & Portability:** Graceful detection for environments lacking Java, cross-platform trash management, and bulletproof root path resolution.
 
 ---
 
