@@ -44,8 +44,8 @@ patcher/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/zenox1312/morphe-patcher.git
-   cd morphe-patcher
+   git clone https://github.com/zenox1312/morphe-patcher-cli.git
+   cd morphe-patcher-cli
    ```
 
 2. **Run the wrapper installer:**

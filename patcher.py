@@ -265,7 +265,7 @@ _I18N = {
         "status_exact_version_not_saved": "  ├─ %s -> 🟡 Exact version not recorded ('%s') | Latest: v.%s [%s]",
         "status_new_stable": "  ├─ %s -> 🚀 NEW STABLE v.%s available (installed: v.%s) [%s]",
         "status_not_supported_yet": "  └─ %s -> ⏳ Pending support (installed v.%s, latest stable: v.%s) [%s]",
-        "check_updates_title": "=== CHECKING FOR UPDATES (zenox1312/morphe-patcher) ===",
+        "check_updates_title": "=== CHECKING FOR UPDATES (zenox1312/morphe-patcher-cli) ===",
         "check_updates_current": "Current version: %s",
         "check_updates_latest": "Latest release on GitHub: %s",
         "check_updates_url": "Release URL: %s",
@@ -341,7 +341,7 @@ _I18N = {
         "status_exact_version_not_saved": "  ├─ %s -> 🟡 Versione esatta non registrata ('%s') | Stabile: v.%s [%s]",
         "status_new_stable": "  ├─ %s -> 🚀 NUOVA STABILE v.%s disponibile (installata: v.%s) [%s]",
         "status_not_supported_yet": "  └─ %s -> ⏳ In attesa di supporto (installata v.%s, stabile: v.%s) [%s]",
-        "check_updates_title": "=== CONTROLLO AGGIORNAMENTI (zenox1312/morphe-patcher) ===",
+        "check_updates_title": "=== CONTROLLO AGGIORNAMENTI (zenox1312/morphe-patcher-cli) ===",
         "check_updates_current": "Versione corrente: %s",
         "check_updates_latest": "Ultima release su GitHub: %s",
         "check_updates_url": "URL della release: %s",
@@ -2446,13 +2446,13 @@ def cmd_interactive(argv):
 def cmd_check_updates(argv):
     print(c_bold(tr("check_updates_title")))
     print(tr("check_updates_current") % VERSION if "%s" in tr("check_updates_current") else f"Current version: {VERSION}")
-    url = "https://api.github.com/repos/zenox1312/morphe-patcher/releases/latest"
+    url = "https://api.github.com/repos/zenox1312/morphe-patcher-cli/releases/latest"
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "MorphePatcher"})
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             latest_tag = data.get("tag_name", "").strip()
-            html_url = data.get("html_url", "https://github.com/zenox1312/morphe-patcher/releases")
+            html_url = data.get("html_url", "https://github.com/zenox1312/morphe-patcher-cli/releases")
             print(tr("check_updates_latest") % latest_tag if "%s" in tr("check_updates_latest") else f"Latest release on GitHub: {latest_tag}")
             print(tr("check_updates_url") % html_url if "%s" in tr("check_updates_url") else f"Release URL: {html_url}")
             if latest_tag and latest_tag.lstrip("v") != VERSION.lstrip("v"):
