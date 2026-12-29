@@ -220,7 +220,7 @@ _I18N = {
         "interrupted": "Interrupted.",
         "desc_history": "Shows patch history for an app",
         "desc_config": "Save/load patch configurations per app",
-        "desc_update": "Download latest .mpp releases (existing only), Morphe CLI and APKEditor",
+        "desc_update": "Download latest .mpp releases (existing only) and Morphe CLI",
         "desc_search": "Search package and verify local .mpp modules",
         "desc_list": "List individual patches and options for an app",
         "desc_status": "Check for new stable versions for your apps",
@@ -229,7 +229,7 @@ _I18N = {
         "desc_clean": "Without args cleans temp; with names removes app and backup",
         "desc_rollback": "Swap current APK with backup",
         "desc_download": "Open APKMirror on compatible version",
-        "desc_check": "Update .mpp/CLI/APKEditor and check app status",
+        "desc_check": "Update .mpp/CLI and check app status",
         "desc_patch": "Extract, patch, sign, backup and register (atomic output)",
         "desc_mpp_health": "Run health check and verify integrity of .mpp modules and GitHub repos",
         "desc_verify": "Verify signature and integrity of a patched APK",
@@ -296,7 +296,7 @@ _I18N = {
         "interrupted": "Interrotto.",
         "desc_history": "Mostra storico patch per app",
         "desc_config": "Salva/carica configurazioni patch per app",
-        "desc_update": "Scarica ultime release .mpp (solo quelli presenti), Morphe CLI e APKEditor",
+        "desc_update": "Scarica ultime release .mpp (solo quelli presenti) e Morphe CLI",
         "desc_search": "Cerca il pacchetto e verifica i .mpp locali",
         "desc_list": "Elenca le singole patch e opzioni per un'app",
         "desc_status": "Controlla se ci sono nuove versioni stabili per le tue app",
@@ -305,7 +305,7 @@ _I18N = {
         "desc_clean": "Senza argomenti pulisce i temp; con nomi elimina app e backup",
         "desc_rollback": "Scambia l'APK attuale con quello in backup",
         "desc_download": "Apre APKMirror sulla versione compatibile",
-        "desc_check": "Aggiorna .mpp/CLI/APKEditor e controlla stato app",
+        "desc_check": "Aggiorna .mpp/CLI e controlla stato app",
         "desc_patch": "Estrae, patcha, firma, backup e registro (output atomico)",
         "desc_mpp_health": "Esegue health check e verifica integrità moduli .mpp e repo GitHub",
         "desc_verify": "Verifica firma e integrità di un APK patchato",
@@ -581,7 +581,7 @@ def run(cmd, **kw):
         return subprocess.run([str(c) for c in cmd], **kw)
     except FileNotFoundError as e:
         if cmd and cmd[0] == "java":
-            print(c_err("Errore: Java (JRE/JDK) non è installato o non è nel PATH. Impossibile eseguire i comandi Java (Morphe CLI / APKEditor)."))
+            print(c_err("Errore: Java (JRE/JDK) non è installato o non è nel PATH. Impossibile eseguire i comandi Java (Morphe CLI)."))
         raise
 
 
@@ -946,10 +946,6 @@ def reg_remove(app):
 
 def mpp_jar():
     return newest_glob(MPPDIR / "morphe-desktop-*-all.jar")
-
-
-def apked_jar():
-    return newest_glob(ROOT / "APKEditor-*.jar")
 
 
 _KEY_RE = re.compile(r"^(Index:|Name:|Description:|Enabled:|Version codes:|"
@@ -1427,7 +1423,7 @@ def _process_repo(repo, src):
         return repo, False, src.get(repo, ""), None, "error", str(e)
 
 
-@command("update", "Scarica ultime release .mpp (solo quelli presenti), Morphe CLI e APKEditor")
+@command("update", "Scarica ultime release .mpp (solo quelli presenti) e Morphe CLI")
 def cmd_update(argv):
     MPPDIR.mkdir(parents=True, exist_ok=True)
     try:
@@ -1435,7 +1431,7 @@ def cmd_update(argv):
     except OSError as e:
         die("Impossibile accedere alla directory delle patch: %s" % e)
 
-    print("\n" + c_bold("=== 1/4 AGGIORNAMENTO MODULI PATCH (.mpp) ==="))
+    print("\n" + c_bold("=== 1/3 AGGIORNAMENTO MODULI PATCH (.mpp) ==="))
     print(c("Controllo concorrente su %d repository GitHub..." % len(REPOS), "36"))
 
     src = sources_read()
@@ -1481,7 +1477,7 @@ def cmd_update(argv):
         print(c_ok("\n[✓] Tutti i moduli .mpp sono aggiornati (%d aggiornati, %d invariati)." % (updated_count, unchanged_count)))
 
     time.sleep(0.4)
-    print("\n" + c_bold("=== 2/4 AGGIORNAMENTO MORPHE CLI ==="))
+    print("\n" + c_bold("=== 2/3 AGGIORNAMENTO MORPHE CLI ==="))
     os.chdir(MPPDIR)
     old_jar = mpp_jar()
     old_jar_name = os.path.basename(old_jar) if old_jar else "(nessun JAR trovato)"
@@ -1507,31 +1503,7 @@ def cmd_update(argv):
         print(c_warn("  ⚠️ Impossibile recuperare URL di Morphe CLI da GitHub."))
 
     time.sleep(0.4)
-    print("\n" + c_bold("=== 3/4 AGGIORNAMENTO APKEDITOR ==="))
-    existing_apkeditors = sorted(glob.glob(str(ROOT / "APKEditor-*.jar")))
-    old_ed_name = os.path.basename(existing_apkeditors[-1]) if existing_apkeditors else "(nessuno)"
-    print(f"  • Versione attuale: {c(old_ed_name, '33')}")
-    
-    url = gh_asset_url("REAndroid/APKEditor", ".jar", "APKEditor-")
-    if url:
-        new_ed_name = os.path.basename(url)
-        if os.path.isfile(new_ed_name) and os.path.getsize(new_ed_name) > 0 and old_ed_name == new_ed_name:
-            print(c(f"  🔄 APKEditor già aggiornato ({new_ed_name}).", "36"))
-        else:
-            print(f"  • Scarico nuovo APKEditor ({new_ed_name})...")
-            if download_to(url, new_ed_name):
-                print(c_ok(f"  ✨ APKEditor installato: {new_ed_name}"))
-                for old in existing_apkeditors:
-                    if os.path.basename(old) != new_ed_name:
-                        trash(old)
-                        print(f"     └─ Cestino : Spostato vecchio {os.path.basename(old)}")
-            else:
-                print(c_err("  ❌ Errore download APKEditor (versione precedente mantenuta)."))
-    else:
-        print(c_err("  ❌ Errore controllo aggiornamento APKEditor da GitHub."))
-
-    time.sleep(0.4)
-    print("\n" + c_bold("=== 4/4 AGGIORNAMENTO CACHE ANALISI .MPP ==="))
+    print("\n" + c_bold("=== 3/3 AGGIORNAMENTO CACHE ANALISI .MPP ==="))
     try:
         changed, total = cache_update(quiet=True)
         print(c_ok(f"  ✓ Cache sincronizzata con successo!"))

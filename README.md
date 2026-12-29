@@ -1,8 +1,8 @@
-# 🚀 Morphe Patcher Suite v1.5.4-dev.2
+# 🚀 Morphe Patcher Suite v1.5.4-dev.3
 
-An advanced, high-performance interactive CLI orchestration tool and REPL shell designed to streamline patching Android applications using **Morphe CLI** and **APKEditor** with robust optimizations (dataclasses, thread pools, conditional ETag requests, and single-keypress navigation).
+An advanced, high-performance interactive CLI orchestration tool and REPL shell designed to streamline patching Android applications using **Morphe CLI** with robust optimizations (dataclasses, thread pools, conditional ETag requests, and single-keypress navigation).
 
-![Morphe Patcher](https://img.shields.io/badge/version-1.5.4--dev.2-blue.svg)
+![Morphe Patcher](https://img.shields.io/badge/version-1.5.4--dev.3-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8%2B-green.svg)
 ![License](https://img.shields.io/badge/license-MIT-yellow.svg)
 ![Language](https://img.shields.io/badge/lang-en-orange.svg)
@@ -31,8 +31,7 @@ patcher/
 │   │   └── settings.json   # Persistent configuration & language preferences
 │   └── history/            # Command and patch execution history (JSONL)
 ├── morphe/
-│   ├── morphe-desktop-*.jar # Morphe CLI engine
-│   ├── APKEditor-*.jar     # APKEditor utility
+│   └── morphe-desktop-*.jar # Morphe CLI engine
 │   └── morphe-data/
 │       ├── morphe.keystore # App signing keystore (ignored by git)
 │       └── patched-apps.json
@@ -75,7 +74,7 @@ morphe
 | Command | Description |
 | :--- | :--- |
 | `patch <app>` | Extract, patch, sign, backup and register target APKs (YouTube, Duolingo, etc.). |
-| `update` | Fetch and update underlying Morphe patches (`.mpp`), Morphe CLI, and APKEditor. |
+| `update` | Fetch and update underlying Morphe patches (`.mpp`) and Morphe CLI. |
 | `status` | Check for new stable app versions against indexed `.mpp` modules. |
 | `check-updates` | Check for Morphe Patcher suite updates directly on GitHub. |
 | `output-dir` | View or set custom output directory for patched APKs (`output-dir <path>` or `reset`). |
