@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.4"
+VERSION = "1.5.4-dev.1"
 HOME = Path.home()
 _env_root = os.environ.get("MORPHE_ROOT")
 ROOT = Path(_env_root).resolve() if _env_root else Path(__file__).resolve().parent
@@ -2020,11 +2020,71 @@ def resolve_entries(mpp, pkg, entries):
     return out
 
 
+def normalize_app_query(q):
+    ql = (q or "").lower().strip()
+    if ql in ("yt", "youtube"):
+        return "youtube"
+    if ql in ("ytmusic", "youtube music", "music"):
+        return "youtube-music"
+    if ql in ("photos", "google photos"):
+        return "photos"
+    if ql in ("insta", "ig", "instagram"):
+        return "instagram"
+    if ql in ("wa", "whatsapp"):
+        return "whatsapp"
+    if ql in ("tg", "telegram"):
+        return "telegram"
+    if ql in ("tw", "twitter", "x"):
+        return "twitter"
+    if ql in ("fb", "facebook"):
+        return "facebook"
+    return ql
+
+
+def resolve_app_arg(app_arg):
+    if not app_arg:
+        return app_arg
+    app_l = app_arg.lower().strip()
+    row = reg_find_any(app_arg)
+    if row:
+        return row["app"]
+    if app_l in APP_ALIASES:
+        return APP_ALIASES[app_l][-1].title()
+    return app_arg
+
+
 def find_input(app):
     files = [p for p in DOWNLOADS.iterdir() if p.is_file()] if DOWNLOADS.is_dir() else []
-    cands = [p for p in files if app.lower() in p.name.lower() and p.name.lower().endswith(APK_EXT)]
+    app_l = app.lower().strip()
+    norm = normalize_app_query(app_l)
+    
+    cands = []
+    for p in files:
+        name_l = p.name.lower()
+        if not name_l.endswith(APK_EXT):
+            continue
+        stem = p.stem.lower()
+        
+        if app_l in ("yt", "youtube", "com.google.android.youtube"):
+            if "music" in stem or "ytmusic" in stem or "studio" in stem:
+                continue
+        elif app_l in ("ytmusic", "youtube music", "music", "app.morphe.android.apps.youtube.music"):
+            if "music" not in stem and "ytmusic" not in stem:
+                continue
+        elif app_l in ("photos", "google photos", "app.morphe.android.apps.photos"):
+            if "photos" not in stem:
+                continue
+
+        if app_l in stem or norm in stem or any(alias in stem for alias in APP_ALIASES.get(app_l, [])):
+            cands.append(p)
+            
     if cands:
         return str(max(cands, key=lambda p: p.stat().st_mtime))
+        
+    cands = [p for p in files if app_l in p.name.lower() and p.name.lower().endswith(APK_EXT)]
+    if cands:
+        return str(max(cands, key=lambda p: p.stat().st_mtime))
+        
     allc = [p for p in files if p.name.lower().endswith(APK_EXT)]
     if not allc:
         return ""
@@ -2044,7 +2104,7 @@ def cmd_patch(argv):
     jar = mpp_jar()
     if not jar:
         die("Morphe JAR missing.")
-    app = argv[0]
+    app = resolve_app_arg(argv[0])
     row = reg_find_any(app)
     if row:
         app = row["app"]
