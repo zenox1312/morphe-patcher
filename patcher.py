@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.4-dev.1"
+VERSION = "1.5.5-dev.1"
 HOME = Path.home()
 _env_root = os.environ.get("MORPHE_ROOT")
 ROOT = Path(_env_root).resolve() if _env_root else Path(__file__).resolve().parent
