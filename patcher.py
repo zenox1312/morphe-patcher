@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.5-dev.1"
+VERSION = "1.5.5-dev.2"
 HOME = Path.home()
 _env_root = os.environ.get("MORPHE_ROOT")
 ROOT = Path(_env_root).resolve() if _env_root else Path(__file__).resolve().parent
@@ -1712,20 +1712,6 @@ def cmd_reqs(argv):
             info = {}
         if not info.get("package"):
             info = {"resobf": "2"}
-            ed = apked_jar()
-            if ed:
-                try:
-                    txt = run(["java", "-jar", ed, "info", "-i", f],
-                              capture_output=True, text=True, timeout=300).stdout
-                    for key, pat in (("package", r'(?i)package[^"]*"([^"]+)"'),
-                                     ("versionName", r'(?i)versionName[^"]*"([^"]+)"'),
-                                     ("minSdk", r"(?i)min_?sdk\D*(\d+)"),
-                                     ("targetSdk", r"(?i)target_?sdk\D*(\d+)")):
-                        m = re.search(pat, txt)
-                        if m:
-                            info[key] = m.group(1)
-                except Exception:
-                    pass
         _reqs_put(f, info)
     nz = lambda v: "" if v in (None, "-", "") else v
     mn, tg = nz(info.get("minSdk")), nz(info.get("targetSdk"))
@@ -1738,7 +1724,7 @@ def cmd_reqs(argv):
     print("Target Android : %s" % ("%s = %s" % (tg, android_name(tg)) if tg else "n/a"))
     abi_ok = True
     if resobf == "2":
-        print("CPU            : n/a (manifest not readable with parser: used APKEditor)")
+        print("CPU            : n/a (manifest not readable with parser)")
     elif not abis:
         print("CPU            : universal (no native libraries: runs on any architecture)")
     else:
@@ -1910,7 +1896,7 @@ def cmd_download(argv):
     return 0
 
 
-@command("check", "Update .mpp/CLI/APKEditor and check app status")
+@command("check", "Update .mpp/CLI and check app status")
 def cmd_check(argv):
     return cmd_update([]) or cmd_status([])
 
@@ -2126,20 +2112,6 @@ def cmd_patch(argv):
         pkg, ver = info.get("package", ""), info.get("versionName", "")
     except Exception:
         pass
-    if not pkg:
-        ed = apked_jar()
-        if ed:
-            try:
-                txt = run(["java", "-jar", ed, "info", "-i", f],
-                          capture_output=True, text=True, timeout=300).stdout
-                m = re.search(r'(?i)package[^"]*"([^"]+)"', txt)
-                if m:
-                    pkg = m.group(1)
-                m = re.search(r'(?i)versionName[^"]*"([^"]+)"', txt)
-                if m:
-                    ver = m.group(1)
-            except Exception:
-                pass
     ver = ver or "unknown"
     print("Detected package: %s (v. %s)" % (pkg, ver))
     if row and pkg and row["pkg"] and pkg != row["pkg"]:
@@ -2192,14 +2164,18 @@ def cmd_patch(argv):
     if f.lower().endswith(".apk"):
         shutil.copyfile(f, str(base))
     else:
-        ed = apked_jar()
-        if not ed:
-            die("APKEditor required to merge .apkm/.xapk/.apks bundles.")
-        r = run(["java", "-jar", ed, "m", "-f", "-i", f, "-o", str(base)])
-        if r.returncode != 0 or not base.is_file() or base.stat().st_size == 0:
+        try:
+            with zipfile.ZipFile(f) as z:
+                cands = [n for n in z.namelist() if n.lower().endswith(".apk")]
+                if not cands:
+                    die("No APK found in bundle (.apkm/.xapk/.apks).")
+                pick = next((c for c in cands if os.path.basename(c).lower() == "base.apk"), sorted(cands)[0])
+                with z.open(pick) as src, open(str(base), "wb") as dst:
+                    shutil.copyfileobj(src, dst)
+        except Exception as e:
             if base.exists():
                 base.unlink()
-            die("APKEditor error during bundle merge.")
+            die("Error extracting base APK from bundle: %s" % e)
     if not base.is_file() or base.stat().st_size == 0:
         die("Error: app-base.apk invalid or empty.")
     BACKUP.mkdir(parents=True, exist_ok=True)
