@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.5-dev.2"
+VERSION = "1.5.5-dev.3"
 HOME = Path.home()
 _env_root = os.environ.get("MORPHE_ROOT")
 ROOT = Path(_env_root).resolve() if _env_root else Path(__file__).resolve().parent
@@ -154,6 +154,22 @@ def c_err(t):
 
 def c_bold(t):
     return c(t, "1")
+
+
+def c_cyan(t):
+    return c(t, "36")
+
+
+def c_blue(t):
+    return c(t, "34")
+
+
+def c_magenta(t):
+    return c(t, "35")
+
+
+def c_dim(t):
+    return c(t, "2")
 
 
 CONFIG_DIR = ROOT / ".morphe" / "configs"
@@ -2105,7 +2121,7 @@ def cmd_patch(argv):
         return 0
     if not f:
         die("No APK/APKM/XAPK/APKS file in Downloads.")
-    print("Processing: %s" % os.path.basename(f))
+    print(c_cyan("📦 Processing: ") + c_bold(os.path.basename(f)))
     pkg = ver = ""
     try:
         info = axml_info(f)
@@ -2113,10 +2129,10 @@ def cmd_patch(argv):
     except Exception:
         pass
     ver = ver or "unknown"
-    print("Detected package: %s (v. %s)" % (pkg, ver))
+    print(c_cyan("🔍 Detected package: ") + f"{c_bold(pkg)} ({c_magenta('v.' + ver)})")
     if row and pkg and row["pkg"] and pkg != row["pkg"]:
-        print("WARNING: selected file has package '%s', but '%s' in registry is '%s'." % (pkg, app, row["pkg"]))
-        print("Could be a wrong APK (e.g. youtube vs youtube-music) or an official package change.")
+        print(c_warn("⚠️ WARNING: selected file has package '%s', but '%s' in registry is '%s'." % (pkg, app, row["pkg"])))
+        print(c_dim("   Could be a wrong APK (e.g. youtube vs youtube-music) or an official package change."))
         if not ask("Continue anyway? [y/N]: ", default_yes=False):
             return 1
     cache_update(quiet=True)
@@ -2145,10 +2161,10 @@ def cmd_patch(argv):
             die("Invalid choice, aborting.")
         mpp = str(MPPDIR / cands[int(sc) - 1][0])
     mpp_name = os.path.basename(mpp)
-    print("Using patch: %s" % mpp_name)
+    print(c_cyan("🧩 Using patch module: ") + c_bold(mpp_name))
     resolved = resolve_entries(mpp, pkg, entries)
     if resolved is None:
-        print("Patch selection failed: aborting BEFORE patching (APK and backup intact).")
+        print(c_err("❌ Patch selection failed: aborting BEFORE patching (APK and backup intact)."))
         return 1
     out = PATCHED / (app + ".apk")
     tmp = str(out) + ".tmp"
@@ -2183,7 +2199,7 @@ def cmd_patch(argv):
     if out.is_file():
         shutil.copyfile(str(out), str(BACKUP / (app + ".apk")))
         had_prev = True
-        print("Previous backup saved to patched/backup/%s.apk" % app)
+        print(c_warn("💾 Previous backup saved to patched/backup/%s.apk" % app))
     rf = ROOT / ".patch_result.json"
     if rf.exists():
         rf.unlink()
@@ -2201,7 +2217,7 @@ def cmd_patch(argv):
         for p in (tmp, str(base)):
             if os.path.exists(p):
                 os.remove(p)
-        print("\nInterrupted: previous APK intact.")
+        print(c_warn("\n⚠️ Interrupted: previous APK intact."))
         return 130
     zero = "Applying 0 patches" in "".join(log)
     applied = []
@@ -2213,7 +2229,7 @@ def cmd_patch(argv):
     if rc == 0 and os.path.isfile(tmp) and os.path.getsize(tmp) > 0 and not zero:
         os.replace(tmp, str(out))
         trash(f)
-        print("Original moved to Trash: %s" % os.path.basename(f))
+        print(c_dim("🗑️ Original moved to Trash: %s" % os.path.basename(f)))
         all_args = others + resolved
         raw = " ".join(shlex.quote(a) for a in all_args)
         history_add(app, ver, mpp_name, raw)
@@ -2224,20 +2240,20 @@ def cmd_patch(argv):
             mode = "%s [%s]" % (mode, raw)
         reg_upsert(RegistryRow(app=app, pkg=pkg, ver=ver, mpp=mpp_name, mode=mode, flags=raw))
         generate_patch_report(app, pkg, ver, mpp_name, mode, applied, True, out)
-        print("Registry updated: %s -> %s (%s, %s)" % (app, ver, mpp_name, mode))
+        print(c_ok("✅ Registry updated: ") + f"{c_bold(app)} -> {c_magenta(ver)} ({mpp_name}, {mode})")
         if applied:
-            print("Applied patches (%d): %s" % (len(applied), ", ".join(str(a) for a in applied)))
+            print(c_ok(f"✨ Applied patches ({len(applied)}): ") + c_dim(", ".join(str(a) for a in applied)))
         return 0
     for p in (tmp, str(base)):
         if os.path.exists(p):
             os.remove(p)
     if zero:
-        print("WARNING: Morphe applied 0 patches (version v.%s not compatible without -f)." % ver)
-        print("Original file kept in Downloads. Retry with: mpatch %s -f" % app)
+        print(c_warn("⚠️ WARNING: Morphe applied 0 patches (version v.%s not compatible without -f)." % ver))
+        print(c_cyan("   Original file kept in Downloads. Retry with: ") + c_bold("mpatch %s -f" % app))
     else:
-        print("Error patching '%s'. Original file kept in Downloads." % app)
+        print(c_err("❌ Error patching '%s'. Original file kept in Downloads." % app))
     if had_prev:
-        print("Previous APK remained intact in patched/%s.apk (.tmp atomic output)." % app)
+        print(c_warn("   Previous APK remained intact in patched/%s.apk (.tmp atomic output)." % app))
     return 1
 
 
