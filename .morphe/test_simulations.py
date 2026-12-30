@@ -204,5 +204,19 @@ Compatible versions:
                 patcher.PATCHED = orig_patched
                 patcher.MPPDIR = orig_mppdir
 
+    def test_parse_app_and_args(self):
+        # Simulation 14: Test multi-word app resolution
+        app, rest = patcher.parse_app_and_args(["youtube", "music", "--force"])
+        self.assertEqual(app, "Youtube Music")
+        self.assertEqual(rest, ["--force"])
+
+        app2, rest2 = patcher.parse_app_and_args(["google", "photos"])
+        self.assertEqual(app2, "Google Photos")
+        self.assertEqual(rest2, [])
+
+        app3, rest3 = patcher.parse_app_and_args(["spotify", "-e", "patch1"])
+        self.assertEqual(app3, "Spotify")
+        self.assertEqual(rest3, ["-e", "patch1"])
+
 if __name__ == "__main__":
     unittest.main()

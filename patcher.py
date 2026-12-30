@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.5-dev.3"
+VERSION = "1.5.5-dev.4"
 HOME = Path.home()
 _env_root = os.environ.get("MORPHE_ROOT")
 ROOT = Path(_env_root).resolve() if _env_root else Path(__file__).resolve().parent
@@ -1052,8 +1052,11 @@ def cache_search(pkg):
 APP_ALIASES = {
     "yt": ["com.google.android.youtube", "youtube"],
     "youtube": ["com.google.android.youtube", "youtube"],
+    "youtube music": ["com.google.android.apps.youtube.music", "youtube music"],
     "ytmusic": ["com.google.android.apps.youtube.music", "youtube music"],
     "music": ["com.google.android.apps.youtube.music", "spotify", "soundcloud"],
+    "google photos": ["com.google.android.apps.photos", "google photos"],
+    "photos": ["com.google.android.apps.photos", "photos"],
     "spotify": ["com.spotify.music", "spotify"],
     "insta": ["com.instagram.android", "instagram"],
     "ig": ["com.instagram.android", "instagram"],
@@ -2053,6 +2056,16 @@ def resolve_app_arg(app_arg):
     if app_l in APP_ALIASES:
         return APP_ALIASES[app_l][-1].title()
     return app_arg
+
+
+def parse_app_and_args(argv):
+    if not argv:
+        return "", []
+    if len(argv) >= 2:
+        combined = f"{argv[0]} {argv[1]}".lower()
+        if combined in APP_ALIASES:
+            return resolve_app_arg(combined), argv[2:]
+    return resolve_app_arg(argv[0]), argv[1:]
 
 
 def find_input(app):
