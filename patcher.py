@@ -85,7 +85,7 @@ def get_trash_dir():
 MPPDIR = ROOT / "morphe"
 PATCHED = ROOT / "patched"
 BACKUP = PATCHED / "backup"
-REG = PATCHED / "registro.txt"
+REG = PATCHED / ".registro.txt"
 KEYSTORE = MPPDIR / "morphe-data" / "morphe.keystore"
 DOWNLOADS = get_downloads_dir()
 TRASH = get_trash_dir()
@@ -844,6 +844,12 @@ def _reg_ser(rows):
 
 def reg_read():
     rows = []
+    old_reg = PATCHED / "registro.txt"
+    if old_reg.is_file() and not REG.is_file():
+        try:
+            old_reg.rename(REG)
+        except Exception:
+            pass
     if REG.is_file():
         for line in REG.read_text(encoding="utf-8").splitlines():
             if not line.strip():
@@ -2210,16 +2216,38 @@ def cmd_patch(argv):
     else:
         try:
             with zipfile.ZipFile(f) as z:
-                cands = [n for n in z.namelist() if n.lower().endswith(".apk")]
-                if not cands:
+                apk_names = [n for n in z.namelist() if n.lower().endswith(".apk")]
+                if not apk_names:
                     die("No APK found in bundle (.apkm/.xapk/.apks).")
-                pick = next((c for c in cands if os.path.basename(c).lower() == "base.apk"), sorted(cands)[0])
-                with z.open(pick) as src, open(str(base), "wb") as dst:
+                base_cand = next((c for c in apk_names if os.path.basename(c).lower() == "base.apk"), None)
+                if not base_cand:
+                    base_cand = sorted(apk_names)[0]
+                with z.open(base_cand) as src, open(str(base), "wb") as dst:
                     shutil.copyfileobj(src, dst)
+                split_cands = [c for c in apk_names if c != base_cand and any(arch in c.lower() for arch in ("arm64", "v8a", "v7a", "armeabi", "abi", "x86", "x86_64"))]
+                if split_cands:
+                    print(c_cyan("🔄 Merging splits into universal APK: ") + ", ".join(os.path.basename(s) for s in split_cands))
+                    with zipfile.ZipFile(base, 'a', zipfile.ZIP_DEFLATED) as dest_z:
+                        for sc_name in split_cands:
+                            with z.open(sc_name) as sc_file:
+                                temp_split = ROOT / "temp_split.apk"
+                                temp_split.write_bytes(sc_file.read())
+                                try:
+                                    with zipfile.ZipFile(temp_split, 'r') as split_z:
+                                        for item in split_z.namelist():
+                                            if item.startswith("lib/") or item.startswith("assets/") or (item.endswith(".dex") and item != "classes.dex"):
+                                                try:
+                                                    dest_z.getinfo(item)
+                                                except KeyError:
+                                                    dest_z.writestr(item, split_z.read(item))
+                                                    print(c_dim(f"   + Merged split file: {item}"))
+                                finally:
+                                    if temp_split.exists():
+                                        temp_split.unlink()
         except Exception as e:
             if base.exists():
                 base.unlink()
-            die("Error extracting base APK from bundle: %s" % e)
+            die("Error extracting and merging bundle APKs: %s" % e)
     if not base.is_file() or base.stat().st_size == 0:
         die("Error: app-base.apk invalid or empty.")
     BACKUP.mkdir(parents=True, exist_ok=True)
