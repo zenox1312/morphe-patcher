@@ -29,7 +29,8 @@ patcher/
 ├── .morphe/
 │   ├── configs/
 │   │   └── settings.json   # Persistent configuration & language preferences
-│   └── history/            # Command and patch execution history (JSONL)
+│   ├── history/            # Command and patch execution history (JSONL)
+│   └── reports/            # Patch reports (.json and .md, overwriting per app)
 ├── morphe/
 │   └── morphe-desktop-*.jar # Morphe CLI engine
 │   └── morphe-data/

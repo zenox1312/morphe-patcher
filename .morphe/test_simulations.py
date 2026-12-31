@@ -181,15 +181,17 @@ Compatible versions:
             tmppath = Path(tmpdir)
             orig_patched = patcher.PATCHED
             orig_mppdir = patcher.MPPDIR
+            orig_reports_dir = patcher.REPORTS_DIR
             try:
                 patcher.PATCHED = tmppath / "patched"
                 patcher.MPPDIR = tmppath / "mpp"
+                patcher.REPORTS_DIR = tmppath / "reports"
                 patcher.MPPDIR.mkdir(parents=True, exist_ok=True)
                 
                 # Test report generation
                 patcher.generate_patch_report("TestApp", "com.test.app", "1.0.0", "patches.mpp", "stabile", ["Patch 1"], True, None)
-                json_rep = patcher.PATCHED / "report_TestApp_1.0.0.json"
-                md_rep = patcher.PATCHED / "report_TestApp_1.0.0.md"
+                json_rep = patcher.REPORTS_DIR / "report_TestApp.json"
+                md_rep = patcher.REPORTS_DIR / "report_TestApp.md"
                 self.assertTrue(json_rep.is_file())
                 self.assertTrue(md_rep.is_file())
                 
@@ -203,6 +205,7 @@ Compatible versions:
             finally:
                 patcher.PATCHED = orig_patched
                 patcher.MPPDIR = orig_mppdir
+                patcher.REPORTS_DIR = orig_reports_dir
 
     def test_parse_app_and_args(self):
         # Simulation 14: Test multi-word app resolution

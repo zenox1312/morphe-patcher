@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.5-dev.4"
+VERSION = "1.5.5-dev.5"
 HOME = Path.home()
 _env_root = os.environ.get("MORPHE_ROOT")
 ROOT = Path(_env_root).resolve() if _env_root else Path(__file__).resolve().parent
@@ -173,6 +173,7 @@ def c_dim(t):
 
 
 CONFIG_DIR = ROOT / ".morphe" / "configs"
+REPORTS_DIR = ROOT / ".morphe" / "reports"
 SETTINGS_FILE = CONFIG_DIR / "settings.json"
 
 def load_settings():
@@ -2271,7 +2272,7 @@ def cmd_patch(argv):
 
 
 def generate_patch_report(app, pkg, ver, mpp_name, mode, applied_patches, success, apk_path):
-    PATCHED.mkdir(parents=True, exist_ok=True)
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     report_data = {
         "app": app,
         "package": pkg,
@@ -2283,8 +2284,8 @@ def generate_patch_report(app, pkg, ver, mpp_name, mode, applied_patches, succes
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
         "apk_path": str(apk_path) if apk_path else ""
     }
-    json_path = PATCHED / f"report_{app}_{ver}.json"
-    md_path = PATCHED / f"report_{app}_{ver}.md"
+    json_path = REPORTS_DIR / f"report_{app}.json"
+    md_path = REPORTS_DIR / f"report_{app}.md"
     atomic_write(json_path, json.dumps(report_data, indent=2, ensure_ascii=False))
     
     md_content = f"""# Morphe Patcher Report: {app}
