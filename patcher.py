@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.5-dev.5"
+VERSION = "1.5.5-dev.6"
 HOME = Path.home()
 _env_root = os.environ.get("MORPHE_ROOT")
 ROOT = Path(_env_root).resolve() if _env_root else Path(__file__).resolve().parent
@@ -976,9 +976,9 @@ def cache_update(quiet=False):
     old_mpps = old_d.get("mpps", {})
     
     new_mpps = {}
-    parsed_count = 0
     jar_changed = (old_jar != jar)
 
+    to_parse = []
     for path, name in zip(mpps, names):
         st = os.stat(path)
         cached_entry = old_mpps.get(name, {})
@@ -988,25 +988,39 @@ def cache_update(quiet=False):
             cached_entry.get("size") == st.st_size and
             "pkgs" in cached_entry):
             new_mpps[name] = cached_entry
-            continue
+        else:
+            to_parse.append((path, name, st))
 
-        parsed = {}
-        if not quiet:
-            logger.info("Analyzing %s with Java ...", name)
-        try:
-            out = run(["java", "-jar", jar, "list-patches", "--patches", path, "-p", "-v"],
-                      capture_output=True, text=True, timeout=600).stdout
-            parsed = parse_listing(out)
-        except Exception as e:
-            logger.error("Java error on %s: %s", name, e)
+    parsed_count = 0
 
-        new_mpps[name] = {
-            "mtime": st.st_mtime,
-            "size": st.st_size,
-            "pkgs": {p: {"count": v["count"], "versions": sorted(v["versions"])}
-                     for p, v in parsed.items()}
-        }
-        parsed_count += 1
+    if to_parse:
+        def parse_one(item):
+            path, name, st = item
+            if not quiet:
+                logger.info("Analyzing %s with Java ...", name)
+            try:
+                out = run(["java", "-jar", jar, "list-patches", "--patches", path, "-p", "-v"],
+                          capture_output=True, text=True, timeout=600).stdout
+                parsed = parse_listing(out)
+            except Exception as e:
+                logger.error("Java error on %s: %s", name, e)
+                parsed = {}
+
+            pkgs = {p: {"count": v["count"], "versions": sorted(v["versions"])}
+                    for p, v in parsed.items()}
+            return name, {
+                "mtime": st.st_mtime,
+                "size": st.st_size,
+                "pkgs": pkgs
+            }
+
+        max_workers = min(4, len(to_parse)) if to_parse else 1
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            futures = {executor.submit(parse_one, item): item[1] for item in to_parse}
+            for future in as_completed(futures):
+                name, entry = future.result()
+                new_mpps[name] = entry
+                parsed_count += 1
     
     d = {"v": 1, "jar": jar, "mpps": new_mpps}
     if names and not any(d["mpps"].get(n, {}).get("pkgs") for n in names):

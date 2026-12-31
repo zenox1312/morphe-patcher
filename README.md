@@ -97,9 +97,9 @@ morphe
 
 ---
 
-## 🔒 Security & Git
+## 🔒 Security, Git & Policies
 
-Sensitive files such as `morphe.keystore`, build caches (`.etag_cache.json`, `.mpp_cache.json`), logs, and output APKs are strictly excluded via `.gitignore` to ensure clean commits.
+Sensitive files such as `morphe.keystore`, build caches (`.etag_cache.json`, `.mpp_cache.json`), logs, and output APKs are strictly excluded via `.gitignore` to ensure clean commits. For contribution guidelines, release workflows, and directory standards, see [RELEASE_POLICY.md](RELEASE_POLICY.md).
 
 ---
 
