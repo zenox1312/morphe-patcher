@@ -64,7 +64,7 @@ Compatible versions:
 
     def test_asset_key_sorting(self):
         # Simulation 5: Asset key sorting (stable vs dev precedence)
-        dev_asset = "morphe-patches-1.111.0-dev.6.mpp"
+        dev_asset = "morphe-patches-1.111.0-dev.7.mpp"
         stable_asset = "morphe-patches-1.111.0.mpp"
         self.assertLess(patcher.asset_key(dev_asset), patcher.asset_key(stable_asset))
 

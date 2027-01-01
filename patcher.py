@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.5-dev.7"
+VERSION = "1.5.5-dev.8"
 HOME = Path.home()
 _env_root = os.environ.get("MORPHE_ROOT")
 ROOT = Path(_env_root).resolve() if _env_root else Path(__file__).resolve().parent
@@ -1915,13 +1915,14 @@ def cmd_download(argv):
         die("Usage: mdownload <app_name_or_package>")
     os.chdir(ROOT)
     cache_update(quiet=True)
-    row = reg_find_any(argv[0])
-    label, pkg, saved = (row["app"], row["pkg"], row["mpp"]) if row else (argv[0], "", "")
+    app_query, rest = parse_app_and_args(argv)
+    row = reg_find_any(app_query) or reg_find_any(argv[0])
+    label, pkg, saved = (row["app"], row["pkg"], row["mpp"]) if row else (app_query or argv[0], "", "")
     if re.match(r"^[^ ]+\.[^ ]+\.[^ ]+$", label):
         parts = label.split(".")
         label = parts[-2] if parts[-1] in ("android", "app", "mobile", "music") else parts[-1]
     label = label.replace("-", " ")
-    _, vers = cache_latest(pkg or argv[0], saved)
+    _, vers = cache_latest(pkg or app_query or argv[0], saved)
     latest = latest_version(vers)
     www, dom = "www", "apkmirror.com"
     base = "https://%s.%s" % (www, dom)
@@ -2224,7 +2225,7 @@ def cmd_patch(argv):
                     base_cand = sorted(apk_names)[0]
                 with z.open(base_cand) as src, open(str(base), "wb") as dst:
                     shutil.copyfileobj(src, dst)
-                split_cands = [c for c in apk_names if c != base_cand and any(arch in c.lower() for arch in ("arm64", "v8a", "v7a", "armeabi", "abi", "x86", "x86_64"))]
+                split_cands = [c for c in apk_names if c != base_cand]
                 if split_cands:
                     print(c_cyan("🔄 Merging splits into universal APK: ") + ", ".join(os.path.basename(s) for s in split_cands))
                     with zipfile.ZipFile(base, 'a', zipfile.ZIP_DEFLATED) as dest_z:
@@ -2235,7 +2236,7 @@ def cmd_patch(argv):
                                 try:
                                     with zipfile.ZipFile(temp_split, 'r') as split_z:
                                         for item in split_z.namelist():
-                                            if item.startswith("lib/") or item.startswith("assets/") or (item.endswith(".dex") and item != "classes.dex"):
+                                            if not item.startswith("META-INF/") and item != "AndroidManifest.xml":
                                                 try:
                                                     dest_z.getinfo(item)
                                                 except KeyError:
