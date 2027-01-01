@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.5-dev.8"
+VERSION = "1.5.5-dev.9"
 HOME = Path.home()
 _env_root = os.environ.get("MORPHE_ROOT")
 ROOT = Path(_env_root).resolve() if _env_root else Path(__file__).resolve().parent
@@ -402,8 +402,7 @@ def notify(title, msg):
 
 
 def die(msg, code=1):
-    print(c_err(msg))
-    sys.exit(code)
+    raise PatcherError(msg)
 
 
 def get_single_key(prompt=""):
@@ -1320,7 +1319,7 @@ def command(name, description="", usage=""):
 @command("history", "Show patch history for app", "<app>")
 def cmd_history(argv):
     if not argv:
-        print("Usage: mhistory <app> [--last N]")
+        print("Usage: history <app> [--last N]")
         return 1
     app = argv[0]
     last = 5
@@ -1347,17 +1346,17 @@ def cmd_history(argv):
 @command("config", "Save/load patch configurations for app")
 def cmd_config(argv):
     if not argv or argv[0] not in ("save", "load", "list", "delete"):
-        print("Usage: mconfig save <app> [flag...]")
-        print("       mconfig load <app>")
-        print("       mconfig list")
-        print("       mconfig delete <app>")
+        print("Usage: config save <app> [flag...]")
+        print("       config load <app>")
+        print("       config list")
+        print("       config delete <app>")
         return 1
     sub = argv[0]
     if sub == "list":
         config_list()
         return 0
     if len(argv) < 2:
-        print("Usage: mconfig %s <app> [flag...]" % sub)
+        print("Usage: config %s <app> [flag...]" % sub)
         return 1
     app = argv[1]
     if sub == "save":
@@ -1524,7 +1523,7 @@ def play_search(q):
 @command("search", "Search for package and verify local .mpp files", "<name>")
 def cmd_search(argv):
     if not argv:
-        die("Usage: msearch <app_name_or_package>")
+        die("Usage: search <app_name_or_package>")
     os.chdir(ROOT)
     if not mpp_jar():
         die("Morphe JAR not found.")
@@ -1574,7 +1573,7 @@ def cmd_search(argv):
 @command("list", "List individual patches and options for an app", "<name>")
 def cmd_list(argv):
     if not argv:
-        die("Usage: mlist <app_name_or_package>")
+        die("Usage: list <app_name_or_package>")
     os.chdir(ROOT)
     if not mpp_jar():
         die("Morphe JAR not found.")
@@ -1732,7 +1731,7 @@ def _reqs_put(f, info):
 @command("reqs", "APK requirements: min/target Android, CPU, density, verdict", "<app|file.apk>")
 def cmd_reqs(argv):
     if not argv:
-        die("Usage: mreqs <app_name_or_path/file.apk>")
+        die("Usage: reqs <app_name_or_path/file.apk>")
     p = Path(argv[0]).expanduser()
     f = ""
     if p.is_file():
@@ -1869,7 +1868,7 @@ def cmd_clean(argv):
 @command("rollback", "Swap current APK with backup", "<app>")
 def cmd_rollback(argv):
     if not argv:
-        die("Usage: mrollback <app_name>")
+        die("Usage: rollback <app_name>")
     os.chdir(ROOT)
     row = reg_find_any(argv[0])
     real = row["app"] if row else argv[0]
@@ -1912,7 +1911,7 @@ def cmd_rollback(argv):
 @command("download", "Open APKMirror on compatible version", "<app>")
 def cmd_download(argv):
     if not argv:
-        die("Usage: mdownload <app_name_or_package>")
+        die("Usage: download <app_name_or_package>")
     os.chdir(ROOT)
     cache_update(quiet=True)
     app_query, rest = parse_app_and_args(argv)
@@ -2134,8 +2133,8 @@ def find_input(app):
 @command("patch", "Extracts, patches, signs, backups and registers (atomic output)", "<app> [options]")
 def cmd_patch(argv):
     if not argv or argv[0].startswith("-") or "/" in argv[0]:
-        print("Usage: mpatch <app_name> [morphe_options]")
-        print("Note: app name must be the first argument without '/' (e.g. mpatch youtube -f)")
+        print("Usage: patch <app_name> [morphe_options]")
+        print("Note: app name must be the first argument without '/' (e.g. patch youtube -f)")
         return 1
     os.chdir(ROOT)
     jar = mpp_jar()
@@ -2306,7 +2305,7 @@ def cmd_patch(argv):
             os.remove(p)
     if zero:
         print(c_warn("⚠️ WARNING: Morphe applied 0 patches (version v.%s not compatible without -f)." % ver))
-        print(c_cyan("   Original file kept in Downloads. Retry with: ") + c_bold("mpatch %s -f" % app))
+        print(c_cyan("   Original file kept in Downloads. Retry with: ") + c_bold("patch %s -f" % app))
     else:
         print(c_err("❌ Error patching '%s'. Original file kept in Downloads." % app))
     if had_prev:
@@ -2385,7 +2384,7 @@ def cmd_mpp_health(argv):
 @command("verify", "Verify signature and integrity of a patched APK", "<app>")
 def cmd_verify(argv):
     if not argv:
-        print("Usage: mverify <app>")
+        print("Usage: verify <app>")
         return 1
     app = argv[0]
     out = PATCHED / (app + ".apk")
@@ -2625,6 +2624,8 @@ def interactive_shell():
                 print("\n" + tr("interrupted"))
                 rc = 130
             except PatcherError as pe:
+                if str(pe):
+                    print(c_err(str(pe)))
                 logger.error("Patcher Error: %s", pe)
                 rc = 1
             dt = time.time() - t0
