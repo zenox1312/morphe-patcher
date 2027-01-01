@@ -1,8 +1,8 @@
-# 🚀 Morphe Patcher Suite v1.5.5
+# 🚀 Morphe Patcher Suite v1.5.6-dev.1
 
 An advanced, high-performance interactive CLI orchestration tool and REPL shell designed to streamline patching Android applications using **Morphe CLI** with robust optimizations (dataclasses, thread pools, conditional ETag requests, single-keypress navigation, smart app recognition/alias resolution, multi-word app name support, and intelligent mtime/size/jar module caching).
 
-![Morphe Patcher](https://img.shields.io/badge/version-1.5.5-blue.svg)
+![Morphe Patcher](https://img.shields.io/badge/version-1.5.6--dev.1-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.8%2B-green.svg)
 ![License](https://img.shields.io/badge/license-MIT-yellow.svg)
 ![Language](https://img.shields.io/badge/lang-en-orange.svg)
@@ -26,7 +26,7 @@ An advanced, high-performance interactive CLI orchestration tool and REPL shell 
 
 ```text
 patcher/
-├── patcher.py              # Core orchestrator script & REPL shell (v1.5.5)
+├── patcher.py              # Core orchestrator script & REPL shell (v1.5.6-dev.1)
 ├── .morphe/
 │   ├── configs/
 │   │   └── settings.json   # Persistent configuration & language preferences

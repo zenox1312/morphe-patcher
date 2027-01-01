@@ -55,7 +55,7 @@ class PatchConfig:
     app: str = ""
     flags: str = ""
 
-VERSION = "1.5.5"
+VERSION = "1.5.6-dev.1"
 HOME = Path.home()
 _env_root = os.environ.get("MORPHE_ROOT")
 ROOT = Path(_env_root).resolve() if _env_root else Path(__file__).resolve().parent
@@ -1155,7 +1155,7 @@ def cache_fuzzy(q):
     return out
 
 
-def cache_latest(q, preferred=""):
+def cache_latest(q, preferred="", _retry=False):
     d = _cache_load()
     order = sorted(d.get("mpps", {}))
     if preferred:
@@ -1168,6 +1168,12 @@ def cache_latest(q, preferred=""):
         hit = _pick_pkg(pk, q)
         if hit:
             return name, pk[hit].get("versions") or []
+    if not _retry:
+        try:
+            cache_update(quiet=True)
+            return cache_latest(q, preferred=preferred, _retry=True)
+        except Exception:
+            pass
     return "", []
 
 
